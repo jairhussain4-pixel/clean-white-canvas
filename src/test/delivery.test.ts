@@ -88,8 +88,19 @@ describe("delivery follows the purchased plan, not the charged amount", () => {
       Authorization: "Bearer test-lovable-key",
       "X-Connection-Api-Key": "test-connection-key",
     });
-    const body = JSON.parse(String(init?.body)) as { htmlContent: string; tags: string[] };
+    const body = JSON.parse(String(init?.body)) as {
+      htmlContent: string; textContent: string; tags: string[];
+      replyTo: { email: string };
+    };
     expect(body.tags).toEqual(["ga-pay-pay_test"]);
+    expect(body.replyTo.email).toBe("support@timetoprosperity.com");
+    // Both formats must grant access to exactly the same resources.
+    const links = [...body.htmlContent.matchAll(/href="([^"]+)"/g)]
+      .map((match) => match[1]?.replaceAll("&amp;", "&"));
+    for (const link of links) {
+      expect(link).toBeDefined();
+      expect(body.textContent).toContain(link);
+    }
     expect(body.htmlContent.match(/<li>/g)).toHaveLength(count);
     const items = [
       [27, "prosperity-blessing-guide.pdf"],
