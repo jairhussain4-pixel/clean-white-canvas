@@ -1,3 +1,5 @@
+import { angelesDeliverablesForAccess, angelesPrintPath } from "@/config/angeles-deliverables";
+import { ANGELES_DISCLAIMER, ANGELES_EMAIL_SENDER_NAME } from "@/config/angeles-offer";
 import { deliverablesForTier, printPath } from "@/config/deliverables";
 import {
   DISCLAIMER,
@@ -25,6 +27,48 @@ function escapeHtml(value: string): string {
     };
     return entities[character] ?? character;
   });
+}
+
+export function buildAngelesDeliveryHtml(buyer: BuyerRecord, origin: string): string {
+  const items = angelesDeliverablesForAccess(buyer.paidTier !== null)
+    .map((item) => {
+      const href = item.personalized || item.kind !== "audio"
+        ? `${origin}${angelesPrintPath(buyer.printToken, item.slug)}`
+        : `${origin}${item.fileUrl}`;
+      return `<li><a href="${escapeHtml(href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.description)}</li>`;
+    })
+    .join("");
+  const name = escapeHtml(buyer.firstName || "amigo");
+  return `<!doctype html>
+<html lang="es">
+  <body>
+    <p>Hola ${name},</p>
+    <p>Tu compra del Mapa del Ángel de la Guarda está confirmada. Aquí tienes tus descargas y enlaces de acceso:</p>
+    <ul>${items}</ul>
+    <p>Acceso de miembros: <a href="${escapeHtml(origin)}/angeles/app/enter">Abrir la app de miembros</a>. Usa el correo de tu compra.</p>
+    <p>${ANGELES_DISCLAIMER}</p>
+    <p>¿Necesitas ayuda? Responde a este correo o escribe a ${SUPPORT_EMAIL}.</p>
+    <p>${ANGELES_EMAIL_SENDER_NAME}</p>
+  </body>
+</html>`;
+}
+
+export function buildAngelesDeliveryText(buyer: BuyerRecord, origin: string): string {
+  const items = angelesDeliverablesForAccess(buyer.paidTier !== null).map((item) => {
+    const href = item.personalized || item.kind !== "audio"
+      ? `${origin}${angelesPrintPath(buyer.printToken, item.slug)}`
+      : `${origin}${item.fileUrl}`;
+    return `${item.title} — ${item.description}\n${href}`;
+  }).join("\n\n");
+  return [
+    `Hola ${buyer.firstName || "amigo"},`,
+    "Tu compra del Mapa del Ángel de la Guarda está confirmada. Aquí tienes tus descargas y enlaces de acceso:",
+    items,
+    `Acceso de miembros: ${origin}/angeles/app/enter\nUsa el correo de tu compra.`,
+    ANGELES_DISCLAIMER,
+    `¿Necesitas ayuda? Responde a este correo o escribe a ${SUPPORT_EMAIL}.`,
+    ANGELES_EMAIL_SENDER_NAME,
+  ].join("\n\n");
 }
 
 export function buildDeliveryHtml(buyer: BuyerRecord, origin: string): string {
@@ -74,6 +118,7 @@ export async function sendDeliveryEmail(
   buyer: BuyerRecord,
   origin: string,
   paymentId: string,
+  funnel: "guardian-angel" | "angeles" = "guardian-angel",
 ): Promise<boolean> {
   const apiKey = process.env["BREVO_API_KEY"]?.trim();
   const lovableKey = process.env["LOVABLE_API_KEY"]?.trim();
@@ -90,12 +135,23 @@ export async function sendDeliveryEmail(
         accept: "application/json",
       },
       body: JSON.stringify({
-        sender: { name: EMAIL_SENDER_NAME, email: EMAIL_SENDER_ADDRESS },
+        sender: {
+          name: funnel === "angeles" ? ANGELES_EMAIL_SENDER_NAME : EMAIL_SENDER_NAME,
+          email: EMAIL_SENDER_ADDRESS,
+        },
         to: [{ email: buyer.email, name: buyer.firstName || buyer.email }],
-        subject: `Your ${TIER_NAME[buyer.tier]} purchase: downloads and access`,
-        htmlContent: buildDeliveryHtml(buyer, origin),
-        textContent: buildDeliveryText(buyer, origin),
-        replyTo: { name: EMAIL_SENDER_NAME, email: SUPPORT_EMAIL },
+        subject:
+          funnel === "angeles"
+            ? "Tu Mapa del Ángel de la Guarda: descargas y acceso"
+            : `Your ${TIER_NAME[buyer.tier]} purchase: downloads and access`,
+        htmlContent:
+          funnel === "angeles" ? buildAngelesDeliveryHtml(buyer, origin) : buildDeliveryHtml(buyer, origin),
+        textContent:
+          funnel === "angeles" ? buildAngelesDeliveryText(buyer, origin) : buildDeliveryText(buyer, origin),
+        replyTo: {
+          name: funnel === "angeles" ? ANGELES_EMAIL_SENDER_NAME : EMAIL_SENDER_NAME,
+          email: SUPPORT_EMAIL,
+        },
         // A single payment tag keeps Brevo's event.tag unambiguous on retries.
         tags: [paymentTag(paymentId)],
         headers: {

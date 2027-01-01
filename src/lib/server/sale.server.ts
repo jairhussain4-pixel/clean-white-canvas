@@ -40,7 +40,7 @@ export async function processPaidSale(payment: ParsedPayment, raw: unknown, orig
   }, { onConflict: "whop_payment_id" });
   if (saveError) throw new Error("Sale save failed");
   const alreadySent = await deliveryAlreadySent(payment.email, payment.paymentId);
-  const deliveryOk = alreadySent === true || (alreadySent === false && await sendDeliveryEmail(buyer, origin, payment.paymentId));
+  const deliveryOk = alreadySent === true || (alreadySent === false && await sendDeliveryEmail(buyer, origin, payment.paymentId, payment.funnel));
   const text = (key: string): string | undefined => typeof metadata[key] === "string" ? String(metadata[key]) : undefined;
   const stablePayment = { ...payment, paidAt: previous?.paid_at ?? payment.paidAt };
   let metaOk = Boolean(previous?.meta_sent_at);
