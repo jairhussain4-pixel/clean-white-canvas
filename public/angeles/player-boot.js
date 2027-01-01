@@ -16,9 +16,10 @@
     style.textContent =
       ".angeles-player{position:relative;width:100%;max-width:400px;margin:0 auto;background:#000;overflow:hidden}" +
       ".angeles-player video{display:block;width:100%;height:auto;background:#000}" +
-      ".angeles-unmute,.angeles-resume{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.45);color:#fff;text-align:center;padding:24px;cursor:pointer;z-index:3}" +
+      ".angeles-unmute,.angeles-resume{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.45);color:#fff;text-align:center;padding:24px;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}" +
       ".angeles-unmute strong,.angeles-resume strong{font:700 22px/1.3 Sora,Inter,sans-serif}" +
       ".angeles-unmute span,.angeles-resume button{font:600 16px/1.3 Sora,Inter,sans-serif}" +
+      ".angeles-unmute-btn{display:inline-flex;align-items:center;justify-content:center;min-width:220px;margin-top:4px;padding:12px 22px;border-radius:999px;background:#deb12c;color:#111;font:700 18px/1.2 Sora,Inter,sans-serif}" +
       ".angeles-resume button{border:0;border-radius:999px;padding:10px 18px;background:#deb12c;color:#111;cursor:pointer}" +
       ".angeles-fakebar{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.18);z-index:2}" +
       ".angeles-fakebar>i{display:block;height:100%;width:0;background:#deb12c}" +
@@ -71,10 +72,12 @@
     video.setAttribute("webkit-playsinline", "");
     video.preload = "auto";
     video.muted = true;
+    video.defaultMuted = true;
     video.autoplay = true;
     video.controls = false;
     video.poster = config.poster;
     video.src = videoUrl(config.file);
+    video.setAttribute("muted", "");
     video.setAttribute("controlslist", "nodownload nofullscreen noremoteplayback");
 
     var bar = d.createElement("div");
@@ -85,7 +88,10 @@
 
     var unmute = d.createElement("div");
     unmute.className = "angeles-unmute";
-    unmute.innerHTML = "<strong>Tu vídeo ya ha comenzado.</strong><span>Haz clic para escuchar</span>";
+    unmute.setAttribute("role", "button");
+    unmute.setAttribute("tabindex", "0");
+    unmute.innerHTML =
+      "<strong>Tu vídeo ya ha comenzado.</strong><span>Toca para escuchar desde el principio</span><span class='angeles-unmute-btn'>Activar sonido</span>";
 
     var resume = d.createElement("div");
     resume.className = "angeles-resume";
@@ -139,26 +145,64 @@
 
     function playMuted() {
       video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute("muted", "");
       var play = video.play();
       if (play && play.catch) play.catch(function () {});
     }
 
-    unmute.addEventListener("click", function () {
+    function unlockSound(restart) {
       unmuted = true;
       unmute.style.display = "none";
-      video.currentTime = 0;
+      resume.style.display = "none";
+      if (restart) {
+        try {
+          video.currentTime = 0;
+        } catch (e) {}
+      }
       video.muted = false;
+      video.defaultMuted = false;
+      video.volume = 1;
+      video.removeAttribute("muted");
       var play = video.play();
-      if (play && play.catch) play.catch(function () {});
+      if (play && play.catch) {
+        play.catch(function () {
+          video.muted = false;
+          video.play().catch(function () {});
+        });
+      }
+    }
+
+    function onUnlockGesture(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      unlockSound(true);
+    }
+
+    unmute.addEventListener("click", onUnlockGesture);
+    unmute.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") onUnlockGesture(event);
+    });
+
+    wrap.addEventListener("click", function (event) {
+      if (event.target.closest && event.target.closest(".angeles-resume")) return;
+      if (unmuted && !video.muted) return;
+      onUnlockGesture(event);
     });
 
     resume.addEventListener("click", function (event) {
       var btn = event.target.closest("button");
       if (!btn) return;
-      resume.style.display = "none";
-      if (btn.getAttribute("data-resume") === "continue") video.currentTime = saved;
-      else video.currentTime = 0;
-      playMuted();
+      event.preventDefault();
+      event.stopPropagation();
+      var restart = btn.getAttribute("data-resume") !== "continue";
+      if (!restart) {
+        if (saved > maxTime) maxTime = saved;
+        video.currentTime = saved;
+      }
+      unlockSound(restart);
     });
 
     video.addEventListener("timeupdate", function () {
@@ -199,6 +243,7 @@
     } else if (saved > 5) {
       resume.style.display = "flex";
       unmute.style.display = "none";
+      playMuted();
     } else {
       playMuted();
     }
