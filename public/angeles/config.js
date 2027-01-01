@@ -6,6 +6,17 @@
     brd: "https://whop.com/checkout/ch_HKtKMHKYvXvture/",
   };
   w.ANGELES_PRICES = { vsl2: 27, brd: 19 };
+  w.ANGELES_OFFERS = {
+    vsl2: [
+      {
+        kind: "vsl2",
+        name: "Mapa del Ángel de la Guarda",
+        price: 27,
+        billing: "Pago único",
+        cta: "Comprar ahora",
+      },
+    ],
+  };
   w.ANGELES_BASE_PATH = "/angeles";
   w.ANGELES_PIXEL_ID = "2072815836722059";
   w.angelesVideoUrl = function (filename) {
