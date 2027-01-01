@@ -1,4 +1,4 @@
-import { tierFromPlanId, TIER_AMOUNT, TIER_ORDER, type TierId } from "@/config/offer";
+import { tierFromPlanId, type TierId } from "@/config/offer";
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" ? (value as Record<string, unknown>) : null;
@@ -19,31 +19,6 @@ export interface ParsedPayment {
   birthDate?: string;
   fbp?: string;
   fbc?: string;
-}
-
-function amountOf(data: Record<string, unknown>): number | null {
-  const charged = asRecord(data["amount_charged"]) ?? asRecord(data["total"]);
-  const amount = charged?.["amount"] ?? data["final_amount"] ?? data["amount"];
-  if (typeof amount === "number") {
-    return amount;
-  }
-  if (typeof amount === "string") {
-    const parsed = Number(amount);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-  return null;
-}
-
-function tierFromAmount(amount: number | null): TierId | null {
-  if (amount == null) {
-    return null;
-  }
-  for (const tier of [...TIER_ORDER].reverse()) {
-    if (Math.abs(amount - TIER_AMOUNT[tier]) < 0.05) {
-      return tier;
-    }
-  }
-  return null;
 }
 
 export function parsePaymentEvent(payload: unknown): ParsedPayment | null {
@@ -77,7 +52,8 @@ export function parsePaymentEvent(payload: unknown): ParsedPayment | null {
     status === "paid" ||
     status === "succeeded" ||
     type === "";
-  const tier = tierFromPlanId(plan) ?? (plan ? null : tierFromAmount(amountOf(data)));
+  // Prices may include conversion, taxes or discounts; only the plan determines access.
+  const tier = tierFromPlanId(plan);
   const firstName = readString(metadata["first_name"]) || readString(metadata["firstName"]);
   const sign = readString(metadata["sign"]);
   const birthDate = readString(metadata["birth_date"]) || readString(metadata["birthDate"]);
