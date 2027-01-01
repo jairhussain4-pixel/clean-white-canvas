@@ -82,9 +82,8 @@ export function HlsVideoPlayer({
       if (video.currentTime > maxTimeRef.current) {
         maxTimeRef.current = video.currentTime;
       }
-      const duration = video.duration && Number.isFinite(video.duration)
-        ? video.duration
-        : estimatedDuration;
+      const duration =
+        video.duration && Number.isFinite(video.duration) ? video.duration : estimatedDuration;
       const ratio = duration > 0 ? Math.min(video.currentTime / duration, 1) : 0;
       setProgress(Number((100 * Math.pow(ratio, 0.55)).toFixed(1)));
     };

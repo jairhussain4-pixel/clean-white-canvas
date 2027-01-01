@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 import { HlsVideoPlayer } from "@/components/HlsVideoPlayer";
+import { OfferCatalog } from "@/components/offer/OfferCatalog";
+import { birthDateFromQuiz } from "@/lib/angel/profile";
 import {
-  CHECKOUT_URL,
   DAYS_IN_MONTH,
   DECADES,
   DEFAULT_LANG,
@@ -12,6 +13,7 @@ import {
   ZODIAC_RANGES,
   type QuizAnswers,
 } from "@/lib/angel-quiz-data";
+import { captureTracking, saveQuizProfile } from "@/lib/tracking";
 
 type Screen = "quiz" | "loading" | "vsl1" | "vsl2";
 
@@ -31,6 +33,26 @@ export function GuardianAngelApp() {
   const [showOffer, setShowOffer] = useState(false);
   const [showRetention, setShowRetention] = useState(false);
   const [checkoutNotice, setCheckoutNotice] = useState(false);
+
+  useEffect(() => {
+    captureTracking();
+    if (!import.meta.env.DEV) {
+      return;
+    }
+    const preview = new URLSearchParams(window.location.search).get("preview");
+    if (preview === "vsl2") {
+      setAnswers({
+        nome: "Elena",
+        email: "elena@example.com",
+        signo: 0,
+        dia: 21,
+        mes: 2,
+        ano: 1990,
+      });
+      setScreen("vsl2");
+      setShowOffer(true);
+    }
+  }, []);
 
   const retentionShownRef = useRef(false);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -71,9 +93,14 @@ export function GuardianAngelApp() {
     if (screen !== "vsl2") {
       return;
     }
-    const offerTimer = window.setTimeout(() => {
-      setShowOffer(true);
-    }, timings.ctaSeconds * 1000);
+    const previewOffer =
+      import.meta.env.DEV && new URLSearchParams(window.location.search).get("offer") === "1";
+    const offerTimer = window.setTimeout(
+      () => {
+        setShowOffer(true);
+      },
+      previewOffer ? 0 : timings.ctaSeconds * 1000,
+    );
 
     const openRetention = () => {
       if (!retentionShownRef.current) {
@@ -146,15 +173,34 @@ export function GuardianAngelApp() {
     setEmailInvalid(false);
     const updated: QuizAnswers = { ...answers, email: trimmed };
     setAnswers(updated);
+    const signName = updated.signo !== undefined ? (copy.signos[updated.signo] ?? "") : "";
+    const birthDate = birthDateFromQuiz(updated);
+    saveQuizProfile({
+      ...(updated.nome ? { firstName: updated.nome } : {}),
+      ...(signName ? { sign: signName } : {}),
+      ...(birthDate ? { birthDate } : {}),
+      email: trimmed,
+    });
+    void fetch("/api/checkout/prepare", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        email: trimmed,
+        firstName: updated.nome,
+        sign: signName,
+        birthDate,
+        ...captureTracking(),
+      }),
+    });
     setScreen("vsl2");
   };
 
-  const handleOfferClick = () => {
-    if (!CHECKOUT_URL) {
+  const handleOfferClick = (url: string | null) => {
+    if (!url) {
       setCheckoutNotice(true);
       return;
     }
-    window.location.href = CHECKOUT_URL;
+    window.location.href = url;
   };
 
   const displayName = answers.nome ?? "";
@@ -457,9 +503,18 @@ export function GuardianAngelApp() {
 
             {showOffer ? (
               <div style={{ marginTop: 22 }}>
-                <button type="button" className="angel-cta" onClick={handleOfferClick}>
-                  {copy.oferta_cta}
-                </button>
+                <OfferCatalog
+                  metadata={{
+                    ...(answers.nome ? { firstName: answers.nome } : {}),
+                    ...(answers.signo !== undefined ? { sign: copy.signos[answers.signo] } : {}),
+                    ...(birthDateFromQuiz(answers)
+                      ? { birthDate: birthDateFromQuiz(answers) }
+                      : {}),
+                    ...(answers.email ? { email: answers.email } : {}),
+                    ...captureTracking(),
+                  }}
+                  onCheckout={(_tier, url) => handleOfferClick(url)}
+                />
                 <p className="angel-contador" style={{ marginTop: 12 }}>
                   {copy.oferta_pie}
                 </p>
@@ -481,11 +536,7 @@ export function GuardianAngelApp() {
             <div className="angel-reten-caja">
               <h4>{copy.reten_h4.replace("{nome}", displayName)}</h4>
               <p>{copy.reten_p}</p>
-              <button
-                type="button"
-                className="angel-cta"
-                onClick={() => setShowRetention(false)}
-              >
+              <button type="button" className="angel-cta" onClick={() => setShowRetention(false)}>
                 {copy.reten_cta}
               </button>
             </div>

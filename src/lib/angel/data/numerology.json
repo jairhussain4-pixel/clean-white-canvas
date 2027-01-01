@@ -1,0 +1,228 @@
+{
+  "system": "Pythagorean Numerology",
+  "letterMap": {
+    "A": 1,
+    "B": 2,
+    "C": 3,
+    "D": 4,
+    "E": 5,
+    "F": 6,
+    "G": 7,
+    "H": 8,
+    "I": 9,
+    "J": 1,
+    "K": 2,
+    "L": 3,
+    "M": 4,
+    "N": 5,
+    "O": 6,
+    "P": 7,
+    "Q": 8,
+    "R": 9,
+    "S": 1,
+    "T": 2,
+    "U": 3,
+    "V": 4,
+    "W": 5,
+    "X": 6,
+    "Y": 7,
+    "Z": 8
+  },
+  "vowels": [
+    "A",
+    "E",
+    "I",
+    "O",
+    "U"
+  ],
+  "masterNumbers": [
+    11,
+    22,
+    33
+  ],
+  "twentyWordScript": {
+    "title": "The 20-Word Sacred Alignment Script",
+    "words": [
+      "I",
+      "release",
+      "all",
+      "static",
+      "and",
+      "fear.",
+      "I",
+      "welcome",
+      "quiet",
+      "peace,",
+      "divine",
+      "guidance,",
+      "grateful",
+      "prosperity,",
+      "and",
+      "angelic",
+      "protection",
+      "into",
+      "my",
+      "life."
+    ],
+    "fullText": "I release all static and fear. I welcome quiet peace, divine guidance, grateful prosperity, and angelic protection into my life.",
+    "note": "Exactly 20 words designed to be spoken slowly—once in the morning and once before rest—to quiet mental noise and center the heart in gratitude and trust."
+  },
+  "meanings": {
+    "1": {
+      "archetype": "The Pioneer of Light",
+      "frequencyTitle": "Initiative, Clarity & Courageous Independence",
+      "coreGift": "You carry a clear, forward-moving frequency. When aligned, your presence brings initiative, fresh vision, and calm leadership to everyone around you.",
+      "vibrationalBlock": "Carrying too much alone, mistaking self-reliance for isolation, or hesitating when you fear making the wrong first move.",
+      "releasePractice": "Ask for guidance before acting, take one small faithful step today, and release the need to control every outcome.",
+      "personalYear2027": "A Seed-Planting Year — ideal for fresh intentions, quiet courage, and starting meaningful new habits.",
+      "luckyKeywords": [
+        "New Beginnings",
+        "Clarity",
+        "Courage"
+      ]
+    },
+    "2": {
+      "archetype": "The Peacemaker & Listener",
+      "frequencyTitle": "Harmony, Intuition & Gentle Receptivity",
+      "coreGift": "Your name vibrates with deep emotional intelligence, diplomacy, and subtle intuition. You notice quiet signs and unspoken feelings that others miss.",
+      "vibrationalBlock": "Over-giving to keep the peace, absorbing other people's stress, or doubting your own quiet inner voice.",
+      "releasePractice": "Protect 10 minutes of daily silence, say yes only where your spirit feels peaceful, and honor your own needs with kindness.",
+      "personalYear2027": "A Year of Harmony & Trust — patience, loyal partnerships, and listening closely to subtle guidance.",
+      "luckyKeywords": [
+        "Harmony",
+        "Intuition",
+        "Partnership"
+      ]
+    },
+    "3": {
+      "archetype": "The Radiant Messenger",
+      "frequencyTitle": "Joy, Expression & Creative Grace",
+      "coreGift": "Your name carries warmth, optimism, and expressive light. Your words and encouragement naturally lift rooms and open friendly doors.",
+      "vibrationalBlock": "Scattered focus, hiding your true feelings behind a bright smile, or letting self-criticism silence your creativity.",
+      "releasePractice": "Speak one honest prayer of gratitude aloud each morning, and focus your creative energy on one meaningful priority at a time.",
+      "personalYear2027": "A Year of Expression & Joy — sharing your voice, cultivating gratitude, and welcoming lighter moments.",
+      "luckyKeywords": [
+        "Joy",
+        "Expression",
+        "Gratitude"
+      ]
+    },
+    "4": {
+      "archetype": "The Faithful Builder",
+      "frequencyTitle": "Stability, Devotion & Sacred Order",
+      "coreGift": "You radiate grounded dependability, patience, and quiet strength. People trust you because your word carries weight and your care is tangible.",
+      "vibrationalBlock": "Feeling weighed down by duty, worrying about security, or resisting gentle change when a season is ready to shift.",
+      "releasePractice": "Release perfectionism in prayer, celebrate small daily progress, and trust that steady stewardship is enough.",
+      "personalYear2027": "A Year of Foundations — building calm routines, order, and long-term peace of mind.",
+      "luckyKeywords": [
+        "Stability",
+        "Stewardship",
+        "Peace"
+      ]
+    },
+    "5": {
+      "archetype": "The Free Spirit of Renewal",
+      "frequencyTitle": "Adaptability, Wonder & Open Horizons",
+      "coreGift": "Your frequency is alive with curiosity, courage in transition, and the ability to see possibility where others see walls.",
+      "vibrationalBlock": "Restlessness, mental overstimulation, or feeling trapped when routines become rigid.",
+      "releasePractice": "Anchor your day with a brief morning stillness ritual so your freedom feels grounded rather than scattered.",
+      "personalYear2027": "A Year of Fresh Winds — welcoming healthy transitions, new perspectives, and unexpected blessings.",
+      "luckyKeywords": [
+        "Renewal",
+        "Freedom",
+        "Open Doors"
+      ]
+    },
+    "6": {
+      "archetype": "The Guardian of the Sanctuary",
+      "frequencyTitle": "Compassion, Family Blessing & Devotion",
+      "coreGift": "Your name vibrates with nurturing warmth, protective love, and the gift of turning ordinary spaces into places of peace.",
+      "vibrationalBlock": "Carrying everyone else's burdens on your shoulders while neglecting your own rest and emotional renewal.",
+      "releasePractice": "Place the people you love into God's and your guardian angel's care each evening, allowing yourself to rest fully.",
+      "personalYear2027": "A Year of Sanctuary & Love — deepening family harmony, home peace, and wholehearted care.",
+      "luckyKeywords": [
+        "Sanctuary",
+        "Protection",
+        "Devotion"
+      ]
+    },
+    "7": {
+      "archetype": "The Quiet Seeker",
+      "frequencyTitle": "Wisdom, Stillness & Spiritual Depth",
+      "coreGift": "You carry a contemplative, perceptive frequency. You are naturally drawn to deeper meaning, quiet truth, and reflective insight.",
+      "vibrationalBlock": "Overthinking, pulling too far back in silence, or analyzing signs instead of simply resting in trust.",
+      "releasePractice": "Trade five minutes of mental analysis for five minutes of slow breathing and simple, trusting prayer.",
+      "personalYear2027": "A Year of Stillness & Insight — inner clarity, spiritual depth, and unhurried discernment.",
+      "luckyKeywords": [
+        "Wisdom",
+        "Stillness",
+        "Discernment"
+      ]
+    },
+    "8": {
+      "archetype": "The Wise Steward",
+      "frequencyTitle": "Strength, Stewardship & Generous Abundance",
+      "coreGift": "Your name resonates with quiet authority, resilience, and the capacity to organize resources for lasting good.",
+      "vibrationalBlock": "Tying your self-worth to achievement, carrying silent pressure to hold everything together, or guarding your heart too tightly.",
+      "releasePractice": "Practice generous gratitude, separate your peace from external outcomes, and invite divine wisdom into every practical decision.",
+      "personalYear2027": "A Year of Fruitful Stewardship — wise decisions, balanced strength, and gratitude for steady progress.",
+      "luckyKeywords": [
+        "Stewardship",
+        "Resilience",
+        "Abundance"
+      ]
+    },
+    "9": {
+      "archetype": "The Compassionate Light",
+      "frequencyTitle": "Completion, Grace & Universal Kindness",
+      "coreGift": "You carry a mature, generous frequency marked by empathy, forgiveness, and the ability to see the bigger picture.",
+      "vibrationalBlock": "Holding onto finished chapters, lingering grief, or feeling drained from trying to mend everything alone.",
+      "releasePractice": "Bless and release what belongs to the past, making room for peace and fresh grace in the present.",
+      "personalYear2027": "A Year of Graceful Completion — clearing old clutter, forgiving gently, and preparing for a new cycle.",
+      "luckyKeywords": [
+        "Grace",
+        "Forgiveness",
+        "Completion"
+      ]
+    },
+    "11": {
+      "archetype": "The Master Illuminator",
+      "frequencyTitle": "Heightened Intuition, Inspiration & Spiritual Sensitivity",
+      "coreGift": "Master Number 11 carries an unusually sensitive, luminous frequency. You often sense shifts before they happen and bring quiet inspiration to others.",
+      "vibrationalBlock": "Nervous tension, emotional overwhelm from absorbing too much noise, or doubting the quiet clarity you receive.",
+      "releasePractice": "Ground yourself daily through slow breathing, simple routines, and the 20-word alignment script.",
+      "personalYear2027": "A Master Year of Illumination — heightened intuition, meaningful synchronicities, and inspired peace.",
+      "luckyKeywords": [
+        "Illumination",
+        "Synchronicity",
+        "Peace"
+      ]
+    },
+    "22": {
+      "archetype": "The Master Architect of Peace",
+      "frequencyTitle": "Grounded Vision & Lasting Blessing",
+      "coreGift": "Master Number 22 blends spiritual inspiration with practical steadiness—turning heartfelt intentions into tangible blessings for family and community.",
+      "vibrationalBlock": "Feeling intimidated by the scale of your hopes or burning out from perfectionism.",
+      "releasePractice": "Break big dreams into peaceful daily faithfulness; let patience do its quiet work.",
+      "personalYear2027": "A Master Year of Sacred Building — turning long-held prayers into steady, grounded reality.",
+      "luckyKeywords": [
+        "Vision",
+        "Steadiness",
+        "Legacy"
+      ]
+    },
+    "33": {
+      "archetype": "The Master Comforter",
+      "frequencyTitle": "Uplifting Compassion & Peaceful Presence",
+      "coreGift": "Master Number 33 vibrates with deep warmth, healing encouragement, and a quiet presence that helps others feel seen and safe.",
+      "vibrationalBlock": "Compassion fatigue—pouring out for everyone while forgetting to receive grace yourself.",
+      "releasePractice": "Receive before you give each morning: sit in quiet gratitude and let yourself be comforted first.",
+      "personalYear2027": "A Master Year of Blessing & Service — deep peace, loving connection, and radiant goodwill.",
+      "luckyKeywords": [
+        "Compassion",
+        "Blessing",
+        "Sanctuary"
+      ]
+    }
+  }
+}

@@ -64,9 +64,6 @@ export interface QuizCopy {
   checkout_not_configured: string;
 }
 
-/** Set your own checkout URL here when ready (original competitor URL removed). */
-export const CHECKOUT_URL = "";
-
 export const DEFAULT_LANG: QuizLang = "en";
 
 export const VSL_TIMINGS: Record<QuizLang, { muroSeconds: number; ctaSeconds: number }> = {
@@ -238,7 +235,7 @@ export const QUIZ_COPY: Record<QuizLang, QuizCopy> = {
       "December",
     ],
     civil: ["Married", "Dating", "Engaged", "Single", "Separated", "Widowed"],
-    desafio: ["Love life", "Finances", "Health", "Happiness"],
+    desafio: ["Love life", "Work and purpose", "Peace of mind", "Happiness"],
     sexo: ["Male", "Female"],
     carga: "Tuning your frequency…",
     vsl_h2: "{nome}, your Guardian Angel has a message for you",
@@ -252,16 +249,18 @@ export const QUIZ_COPY: Record<QuizLang, QuizCopy> = {
     muro_h3: "What is your email?",
     muro_ph: "Enter your email",
     muro_cta: "CLICK TO CONTINUE",
-    vsl2_h2: "{nome}, here is your full Resonance Reading",
-    vsl2_pie: "Watch to the end: the activation dates are given inside the video.",
-    oferta_cta: "I WANT MY FREQUENCY MAP",
-    oferta_pie: "One-time payment · unconditional 30-day guarantee",
+    vsl2_h2: "{nome}, here is your full Guardian Angel reading",
+    vsl2_pie:
+      "Watch to the end: your reading and the four one-time options appear after the pitch.",
+    oferta_cta: "CHOOSE MY READING",
+    oferta_pie:
+      "One-time payment · spiritual reflection and entertainment · results are not guaranteed",
     reten_h4: "{nome}, wait",
     reten_p:
       "Your reading is not finished yet. If you close this page, you stay on the same frequency.",
     reten_cta: "CONTINUE MY READING",
     footer_disclaimer:
-      "For spiritual and entertainment purposes. Results are not guaranteed. Mathilde Clair is a virtual presenter created with artificial intelligence.",
-    checkout_not_configured: "Checkout link is not configured yet.",
+      "For spiritual and entertainment purposes. Results are not guaranteed. This reading does not promise health, money, or specific events. Support: support@timetoprosperity.com.",
+    checkout_not_configured: "Checkout is coming soon for this tier.",
   },
 };

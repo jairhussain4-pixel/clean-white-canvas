@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppEnterRouteImport } from './routes/app/enter'
+import { Route as ApiAppEnterRouteImport } from './routes/api/app/enter'
+import { Route as ApiAppJourneyRouteImport } from './routes/api/app/journey'
+import { Route as ApiAppPrintRouteImport } from './routes/api/app/print'
+import { Route as ApiAppProfileRouteImport } from './routes/api/app/profile'
+import { Route as ApiAppSessionRouteImport } from './routes/api/app/session'
+import { Route as ApiAppSignsRouteImport } from './routes/api/app/signs'
+import { Route as ApiCheckoutPrepareRouteImport } from './routes/api/checkout/prepare'
+import { Route as ApiPublicWhopWebhookRouteImport } from './routes/api/public/whop-webhook'
+import { Route as AppPrintTokenRouteImport } from './routes/app/print.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/app/',
+  path: '/app/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppEnterRoute = AppEnterRouteImport.update({
+  id: '/app/enter',
+  path: '/app/enter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppEnterRoute = ApiAppEnterRouteImport.update({
+  id: '/api/app/enter',
+  path: '/api/app/enter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppJourneyRoute = ApiAppJourneyRouteImport.update({
+  id: '/api/app/journey',
+  path: '/api/app/journey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppPrintRoute = ApiAppPrintRouteImport.update({
+  id: '/api/app/print',
+  path: '/api/app/print',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppProfileRoute = ApiAppProfileRouteImport.update({
+  id: '/api/app/profile',
+  path: '/api/app/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppSessionRoute = ApiAppSessionRouteImport.update({
+  id: '/api/app/session',
+  path: '/api/app/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppSignsRoute = ApiAppSignsRouteImport.update({
+  id: '/api/app/signs',
+  path: '/api/app/signs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCheckoutPrepareRoute = ApiCheckoutPrepareRouteImport.update({
+  id: '/api/checkout/prepare',
+  path: '/api/checkout/prepare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWhopWebhookRoute = ApiPublicWhopWebhookRouteImport.update({
+  id: '/api/public/whop-webhook',
+  path: '/api/public/whop-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppPrintTokenRoute = AppPrintTokenRouteImport.update({
+  id: '/app/print/$token',
+  path: '/app/print/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app/enter': typeof AppEnterRoute
+  '/app/': typeof AppIndexRoute
+  '/api/app/enter': typeof ApiAppEnterRoute
+  '/api/app/journey': typeof ApiAppJourneyRoute
+  '/api/app/print': typeof ApiAppPrintRoute
+  '/api/app/profile': typeof ApiAppProfileRoute
+  '/api/app/session': typeof ApiAppSessionRoute
+  '/api/app/signs': typeof ApiAppSignsRoute
+  '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
+  '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/app/print/$token': typeof AppPrintTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app/enter': typeof AppEnterRoute
+  '/app': typeof AppIndexRoute
+  '/api/app/enter': typeof ApiAppEnterRoute
+  '/api/app/journey': typeof ApiAppJourneyRoute
+  '/api/app/print': typeof ApiAppPrintRoute
+  '/api/app/profile': typeof ApiAppProfileRoute
+  '/api/app/session': typeof ApiAppSessionRoute
+  '/api/app/signs': typeof ApiAppSignsRoute
+  '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
+  '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/app/print/$token': typeof AppPrintTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app/enter': typeof AppEnterRoute
+  '/app/': typeof AppIndexRoute
+  '/api/app/enter': typeof ApiAppEnterRoute
+  '/api/app/journey': typeof ApiAppJourneyRoute
+  '/api/app/print': typeof ApiAppPrintRoute
+  '/api/app/profile': typeof ApiAppProfileRoute
+  '/api/app/session': typeof ApiAppSessionRoute
+  '/api/app/signs': typeof ApiAppSignsRoute
+  '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
+  '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/app/print/$token': typeof AppPrintTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app/enter'
+    | '/app/'
+    | '/api/app/enter'
+    | '/api/app/journey'
+    | '/api/app/print'
+    | '/api/app/profile'
+    | '/api/app/session'
+    | '/api/app/signs'
+    | '/api/checkout/prepare'
+    | '/api/public/whop-webhook'
+    | '/app/print/$token'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/app/enter'
+    | '/app'
+    | '/api/app/enter'
+    | '/api/app/journey'
+    | '/api/app/print'
+    | '/api/app/profile'
+    | '/api/app/session'
+    | '/api/app/signs'
+    | '/api/checkout/prepare'
+    | '/api/public/whop-webhook'
+    | '/app/print/$token'
+  id:
+    | '__root__'
+    | '/'
+    | '/app/enter'
+    | '/app/'
+    | '/api/app/enter'
+    | '/api/app/journey'
+    | '/api/app/print'
+    | '/api/app/profile'
+    | '/api/app/session'
+    | '/api/app/signs'
+    | '/api/checkout/prepare'
+    | '/api/public/whop-webhook'
+    | '/app/print/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppEnterRoute: typeof AppEnterRoute
+  AppIndexRoute: typeof AppIndexRoute
+  ApiAppEnterRoute: typeof ApiAppEnterRoute
+  ApiAppJourneyRoute: typeof ApiAppJourneyRoute
+  ApiAppPrintRoute: typeof ApiAppPrintRoute
+  ApiAppProfileRoute: typeof ApiAppProfileRoute
+  ApiAppSessionRoute: typeof ApiAppSessionRoute
+  ApiAppSignsRoute: typeof ApiAppSignsRoute
+  ApiCheckoutPrepareRoute: typeof ApiCheckoutPrepareRoute
+  ApiPublicWhopWebhookRoute: typeof ApiPublicWhopWebhookRoute
+  AppPrintTokenRoute: typeof AppPrintTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/app'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/enter': {
+      id: '/app/enter'
+      path: '/app/enter'
+      fullPath: '/app/enter'
+      preLoaderRoute: typeof AppEnterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/enter': {
+      id: '/api/app/enter'
+      path: '/api/app/enter'
+      fullPath: '/api/app/enter'
+      preLoaderRoute: typeof ApiAppEnterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/journey': {
+      id: '/api/app/journey'
+      path: '/api/app/journey'
+      fullPath: '/api/app/journey'
+      preLoaderRoute: typeof ApiAppJourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/print': {
+      id: '/api/app/print'
+      path: '/api/app/print'
+      fullPath: '/api/app/print'
+      preLoaderRoute: typeof ApiAppPrintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/profile': {
+      id: '/api/app/profile'
+      path: '/api/app/profile'
+      fullPath: '/api/app/profile'
+      preLoaderRoute: typeof ApiAppProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/session': {
+      id: '/api/app/session'
+      path: '/api/app/session'
+      fullPath: '/api/app/session'
+      preLoaderRoute: typeof ApiAppSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/signs': {
+      id: '/api/app/signs'
+      path: '/api/app/signs'
+      fullPath: '/api/app/signs'
+      preLoaderRoute: typeof ApiAppSignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/checkout/prepare': {
+      id: '/api/checkout/prepare'
+      path: '/api/checkout/prepare'
+      fullPath: '/api/checkout/prepare'
+      preLoaderRoute: typeof ApiCheckoutPrepareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/whop-webhook': {
+      id: '/api/public/whop-webhook'
+      path: '/api/public/whop-webhook'
+      fullPath: '/api/public/whop-webhook'
+      preLoaderRoute: typeof ApiPublicWhopWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/print/$token': {
+      id: '/app/print/$token'
+      path: '/app/print/$token'
+      fullPath: '/app/print/$token'
+      preLoaderRoute: typeof AppPrintTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppEnterRoute: AppEnterRoute,
+  AppIndexRoute: AppIndexRoute,
+  ApiAppEnterRoute: ApiAppEnterRoute,
+  ApiAppJourneyRoute: ApiAppJourneyRoute,
+  ApiAppPrintRoute: ApiAppPrintRoute,
+  ApiAppProfileRoute: ApiAppProfileRoute,
+  ApiAppSessionRoute: ApiAppSessionRoute,
+  ApiAppSignsRoute: ApiAppSignsRoute,
+  ApiCheckoutPrepareRoute: ApiCheckoutPrepareRoute,
+  ApiPublicWhopWebhookRoute: ApiPublicWhopWebhookRoute,
+  AppPrintTokenRoute: AppPrintTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
