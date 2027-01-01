@@ -118,10 +118,11 @@ describe("webhooks and payments", () => {
   });
 
   it("verifies a Standard Webhooks signature", async () => {
-    const secret = "ws_test_secret";
+    const rawKey = "ws_test_signing_key";
+    const secret = rawKey;
     const body = '{"id":"msg_1","type":"payment.succeeded"}';
     const timestamp = String(Math.floor(Date.now() / 1000));
-    const signature = await hmacSha256Base64(secret, `msg_1.${timestamp}.${body}`);
+    const signature = await hmacSha256Base64(rawKey, `msg_1.${timestamp}.${body}`);
     const headers = new Headers({
       "webhook-id": "msg_1",
       "webhook-timestamp": timestamp,

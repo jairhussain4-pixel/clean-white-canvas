@@ -121,6 +121,9 @@ export interface CheckoutMetadata {
   utm_content?: string | undefined;
   fbp?: string | undefined;
   fbc?: string | undefined;
+  src?: string | undefined;
+  sck?: string | undefined;
+  tracking_session_id?: string | undefined;
 }
 
 export function buildCheckoutUrl(tier: TierId, metadata: CheckoutMetadata): string | null {
@@ -144,6 +147,9 @@ export function buildCheckoutUrl(tier: TierId, metadata: CheckoutMetadata): stri
     ["utm_content", metadata.utm_content],
     ["fbp", metadata.fbp],
     ["fbc", metadata.fbc],
+    ["src", metadata.src],
+    ["sck", metadata.sck],
+    ["tracking_session_id", metadata.tracking_session_id],
   ];
   for (const [key, value] of entries) {
     if (value) {
@@ -151,6 +157,8 @@ export function buildCheckoutUrl(tier: TierId, metadata: CheckoutMetadata): stri
     }
   }
   for (const key of [
+    "src",
+    "sck",
     "utm_source",
     "utm_medium",
     "utm_campaign",

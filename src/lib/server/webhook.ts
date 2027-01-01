@@ -1,4 +1,4 @@
-import { hmacSha256Base64, timingSafeEqual } from "@/lib/server/crypto";
+import { timingSafeEqual } from "@/lib/server/crypto";
 
 export async function verifyWhopWebhook(
   rawBody: string,
@@ -16,7 +16,15 @@ export async function verifyWhopWebhook(
   if (!Number.isFinite(ts) || Math.abs(nowSeconds - ts) > 300) {
     return false;
   }
-  const expected = await hmacSha256Base64(secret, `${id}.${timestamp}.${rawBody}`);
+  // Whop ws_ secrets are raw UTF-8, including the prefix. Only whsec_ uses base64.
+  let keyBytes: Uint8Array<ArrayBuffer>;
+  try { keyBytes = secret.startsWith("whsec_")
+    ? Uint8Array.from(atob(secret.slice(6)), (char) => char.charCodeAt(0))
+    : new TextEncoder().encode(secret); }
+  catch { return false; }
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signed = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${id}.${timestamp}.${rawBody}`));
+  const expected = btoa(String.fromCharCode(...new Uint8Array(signed)));
   const candidates = signatureHeader.split(" ").flatMap((part) => {
     const trimmed = part.trim();
     if (trimmed.startsWith("v1,")) {

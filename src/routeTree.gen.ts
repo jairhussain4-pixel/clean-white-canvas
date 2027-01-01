@@ -20,6 +20,7 @@ import { Route as ApiAppSessionRouteImport } from './routes/api/app/session'
 import { Route as ApiAppSignsRouteImport } from './routes/api/app/signs'
 import { Route as ApiCheckoutPrepareRouteImport } from './routes/api/checkout/prepare'
 import { Route as ApiPublicWhopWebhookRouteImport } from './routes/api/public/whop-webhook'
+import { Route as ApiTrackingEventRouteImport } from './routes/api/tracking/event'
 import { Route as AppPrintTokenRouteImport } from './routes/app/print.$token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -77,6 +78,11 @@ const ApiPublicWhopWebhookRoute = ApiPublicWhopWebhookRouteImport.update({
   path: '/api/public/whop-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTrackingEventRoute = ApiTrackingEventRouteImport.update({
+  id: '/api/tracking/event',
+  path: '/api/tracking/event',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppPrintTokenRoute = AppPrintTokenRouteImport.update({
   id: '/app/print/$token',
   path: '/app/print/$token',
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/api/app/signs': typeof ApiAppSignsRoute
   '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
   '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
 }
 export interface FileRoutesByTo {
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/api/app/signs': typeof ApiAppSignsRoute
   '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
   '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
 }
 export interface FileRoutesById {
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/api/app/signs': typeof ApiAppSignsRoute
   '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
   '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
 }
 export interface FileRouteTypes {
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/api/app/signs'
     | '/api/checkout/prepare'
     | '/api/public/whop-webhook'
+    | '/api/tracking/event'
     | '/app/print/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/api/app/signs'
     | '/api/checkout/prepare'
     | '/api/public/whop-webhook'
+    | '/api/tracking/event'
     | '/app/print/$token'
   id:
     | '__root__'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/api/app/signs'
     | '/api/checkout/prepare'
     | '/api/public/whop-webhook'
+    | '/api/tracking/event'
     | '/app/print/$token'
   fileRoutesById: FileRoutesById
 }
@@ -183,6 +195,7 @@ export interface RootRouteChildren {
   ApiAppSignsRoute: typeof ApiAppSignsRoute
   ApiCheckoutPrepareRoute: typeof ApiCheckoutPrepareRoute
   ApiPublicWhopWebhookRoute: typeof ApiPublicWhopWebhookRoute
+  ApiTrackingEventRoute: typeof ApiTrackingEventRoute
   AppPrintTokenRoute: typeof AppPrintTokenRoute
 }
 
@@ -265,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhopWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/tracking/event': {
+      id: '/api/tracking/event'
+      path: '/api/tracking/event'
+      fullPath: '/api/tracking/event'
+      preLoaderRoute: typeof ApiTrackingEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/print/$token': {
       id: '/app/print/$token'
       path: '/app/print/$token'
@@ -287,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAppSignsRoute: ApiAppSignsRoute,
   ApiCheckoutPrepareRoute: ApiCheckoutPrepareRoute,
   ApiPublicWhopWebhookRoute: ApiPublicWhopWebhookRoute,
+  ApiTrackingEventRoute: ApiTrackingEventRoute,
   AppPrintTokenRoute: AppPrintTokenRoute,
 }
 export const routeTree = rootRouteImport
