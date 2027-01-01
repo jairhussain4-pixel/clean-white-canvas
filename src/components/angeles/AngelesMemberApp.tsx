@@ -220,7 +220,7 @@ export function AngelesMemberApp() {
             <div hidden={tab !== "journey"}>
               <section className="sanctuary-card">
                 <p className="sanctuary-kicker">Camino de 7 días</p>
-                <h2>Sintonización</h2>
+                <h2>Ritual Matutino de Sincronía</h2>
                 <div className="sanctuary-days">
                   {ANGELES_JOURNEY.map((day) => (
                     <button key={day.day} type="button" className={activeDay === day.day ? "active" : ""} onClick={() => setActiveDay(day.day)}>
@@ -284,8 +284,8 @@ export function AngelesMemberApp() {
             <div hidden={tab !== "audio"}>
               <section className="sanctuary-card">
                 <p className="sanctuary-kicker">Audios</p>
-                <h2>Escucha en quietud</h2>
-                <p className="sanctuary-muted">Los audios hablados siguen en inglés hasta que se grabe la versión en español.</p>
+                <h2>Audios Frecuenciales de Resonancia Divina</h2>
+                <p className="sanctuary-muted">Solo pulsa reproducir. Son tonos de escucha en quietud, no un tratamiento.</p>
                 {paid ? ANGELES_AUDIO_TRACKS.map((item) => (
                   <div key={item.fileUrl} className="sanctuary-audio">
                     <p>{item.title}</p>
@@ -298,7 +298,7 @@ export function AngelesMemberApp() {
             <div hidden={tab !== "downloads"}>
               <section className="sanctuary-card">
                 <p className="sanctuary-kicker">Descargas</p>
-                <h2>Tu Mapa y tus regalos</h2>
+                <h2>{paid ? "Lo que incluye tu compra" : "Vista previa del Mapa"}</h2>
                 <ul className="sanctuary-downloads">
                   {angelesDeliverablesForAccess(paid).map((item) => (
                     <li key={item.slug}>
@@ -318,8 +318,8 @@ export function AngelesMemberApp() {
                 <h2>Lo que incluye tu Mapa</h2>
                 <p className="sanctuary-muted">
                   {paid
-                    ? "Tu compra de pago único ya abrió el Mapa y los 5 regalos sagrados."
-                    : "La vista previa muestra tu lectura. El Mapa completo y los regalos se abren con la compra de pago único."}
+                    ? "Tu compra de pago único ya abrió el Mapa del Ángel de la Guarda y los materiales prometidos."
+                    : "La vista previa muestra tu lectura. El Mapa completo y los demás materiales se abren con la compra de pago único."}
                 </p>
               </section>
               {locked.map((item) => (
