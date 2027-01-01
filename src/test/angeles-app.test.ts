@@ -26,8 +26,10 @@ describe("angeles one-time plans", () => {
     expect(tierFromPlanId(PLAN_IDS.t47)).toBe(47);
     expect(tierFromAngelesPlanId(PLAN_IDS.t47)).toBeNull();
     expect(tierFromAngelesPlanId("")).toBeNull();
-    expect(ANGELES_PLAN_IDS.front).toBe("");
-    expect(ANGELES_PLAN_IDS.back_redirect).toBe("");
+    expect(ANGELES_PLAN_IDS.front).toBe("plan_N6RYcR6Aw7XQr");
+    expect(ANGELES_PLAN_IDS.back_redirect).toBe("plan_hh0bFwdwEemZ6");
+    expect(tierFromAngelesPlanId(ANGELES_PLAN_IDS.front)).toBe(27);
+    expect(tierFromAngelesPlanId(ANGELES_PLAN_IDS.back_redirect)).toBe(27);
   });
 
   it("marks metadata funnel angeles as a one-time tier 27 sale", () => {
@@ -36,10 +38,26 @@ describe("angeles one-time plans", () => {
       data: {
         id: "pay_angeles",
         email: "buyer@example.com",
-        plan_id: "plan_future_angeles",
-        amount: 29,
+        plan_id: "plan_N6RYcR6Aw7XQr",
+        amount: 27,
         currency: "usd",
         metadata: { funnel: "angeles" },
+      },
+    });
+    expect(parsed?.funnel).toBe("angeles");
+    expect(parsed?.tier).toBe(27);
+    expect(parsed?.paid).toBe(true);
+  });
+
+  it("marks the back-redirect plan as the same one-time Angeles access", () => {
+    const parsed = parsePaymentEvent({
+      type: "payment.succeeded",
+      data: {
+        id: "pay_angeles_brd",
+        email: "buyer@example.com",
+        plan_id: "plan_hh0bFwdwEemZ6",
+        amount: 19,
+        currency: "usd",
       },
     });
     expect(parsed?.funnel).toBe("angeles");
