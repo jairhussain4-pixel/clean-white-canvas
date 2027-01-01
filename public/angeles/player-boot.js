@@ -15,7 +15,9 @@
     style.id = STYLE_ID;
     style.textContent =
       ".angeles-player{position:relative;width:100%;max-width:400px;margin:0 auto;background:#000;overflow:hidden}" +
+      ".video-p2-section .angeles-player{width:min(400px,calc((100vh - 280px) * 9 / 16));max-width:400px}" +
       ".angeles-player video{display:block;width:100%;height:auto;background:#000}" +
+      ".video-p2-section [id^='vid-']{display:flex;flex-direction:column;align-items:center;width:100%;max-width:400px}" +
       ".angeles-unmute,.angeles-resume{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.45);color:#fff;text-align:center;padding:24px;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}" +
       ".angeles-unmute strong,.angeles-resume strong{font:700 22px/1.3 Sora,Inter,sans-serif}" +
       ".angeles-unmute span,.angeles-resume button{font:600 16px/1.3 Sora,Inter,sans-serif}" +
