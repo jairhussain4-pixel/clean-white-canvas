@@ -1,4 +1,4 @@
-import { PRODUCT_IDS, TIER_NAME, TIER_PLAN_KEY } from "@/config/offer";
+import { ANGELES_PLAN_IDS, ANGELES_PRODUCT_IDS, PRODUCT_IDS, TIER_NAME, TIER_PLAN_KEY } from "@/config/offer";
 import type { ParsedPayment } from "@/lib/server/payment";
 
 function utc(date: string): string { return new Date(date).toISOString().slice(0, 19).replace("T", " "); }
@@ -6,16 +6,26 @@ export function buildUtmifyOrder(payment: ParsedPayment, metadata: Record<string
   if (!payment.tier || payment.amountCents === null) throw new Error("Missing payment money or plan");
   const net = payment.netCents ?? payment.amountCents;
   const trackingParameters: Record<string, string | null> = {};
-  for (const key of ["src", "sck", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+  const trackingKeys = payment.funnel === "angeles"
+    ? ["src", "sck", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"]
+    : ["src", "sck", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  for (const key of trackingKeys) {
     trackingParameters[key] = typeof metadata[key] === "string" ? String(metadata[key]) : null;
   }
+  const angeles = payment.funnel === "angeles";
+  const angelesBack = payment.planId === ANGELES_PLAN_IDS.back_redirect;
+  const productId = angeles
+    ? (angelesBack ? ANGELES_PRODUCT_IDS.back_redirect : ANGELES_PRODUCT_IDS.front)
+    : PRODUCT_IDS[TIER_PLAN_KEY[payment.tier]];
+  const productName = angeles ? "Mapa del Ángel de la Guarda" : `Guardian Angel ${TIER_NAME[payment.tier]}`;
+  const planName = angeles ? "Mapa del Ángel de la Guarda" : TIER_NAME[payment.tier];
   return {
     orderId: payment.paymentId, platform: "Whop", status: "paid",
     paymentMethod: ["pix", "boleto", "paypal", "free_price"].includes(payment.paymentMethod) ? payment.paymentMethod : "credit_card",
     createdAt: utc(payment.createdAt), approvedDate: utc(payment.paidAt), refundedAt: null,
     customer: { name: payment.firstName ?? payment.email, email: payment.email, phone: null, document: null },
-    products: [{ id: PRODUCT_IDS[TIER_PLAN_KEY[payment.tier]], name: `Guardian Angel ${TIER_NAME[payment.tier]}`,
-      planId: payment.planId, planName: TIER_NAME[payment.tier], quantity: 1, priceInCents: payment.amountCents }],
+    products: [{ id: productId, name: productName,
+      planId: payment.planId, planName, quantity: 1, priceInCents: payment.amountCents }],
     trackingParameters,
     commission: { totalPriceInCents: payment.amountCents, gatewayFeeInCents: Math.max(0, payment.amountCents - net),
       userCommissionInCents: net, currency: payment.currency }, isTest: payment.test,

@@ -46,13 +46,17 @@ export async function processPaidSale(payment: ParsedPayment, raw: unknown, orig
   let metaOk = Boolean(previous?.meta_sent_at);
   if (!metaOk) {
     const fbp = text("fbp"), fbc = text("fbc");
+    const angeles = payment.funnel === "angeles";
+    const ip = session?.ip ?? (angeles ? text("client_ip_address") : undefined);
+    const userAgent = session?.user_agent ?? (angeles ? text("client_user_agent") : undefined);
     metaOk = await sendPurchaseCapi({
       paymentId: payment.paymentId, email: payment.email,
       amountCents: payment.amountCents, currency: payment.currency, paidAt: stablePayment.paidAt,
       ...(fbp ? { fbp } : {}), ...(fbc ? { fbc } : {}),
-      ...(session?.ip ? { ip: session.ip } : {}),
-      ...(session?.user_agent ? { userAgent: session.user_agent } : {}),
-      sourceUrl: session?.landing_url ?? origin,
+      ...(ip ? { ip } : {}),
+      ...(userAgent ? { userAgent } : {}),
+      sourceUrl: session?.landing_url ?? (angeles ? text("event_source_url") : undefined) ?? origin,
+      ...(angeles ? { eventId: `purchase_${payment.paymentId}` } : {}),
     });
     const { error: updateError } = await db.from("whop_sales").update(metaOk
       ? { meta_sent_at: new Date().toISOString(), meta_error: null }

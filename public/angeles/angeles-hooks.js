@@ -99,6 +99,33 @@
     });
   }
 
+  function openAttributedCheckout(kind, popup) {
+    var payload =
+      typeof w.angelesCheckoutPayload === "function"
+        ? w.angelesCheckoutPayload(kind)
+        : { kind: kind, event_source_url: w.location.href };
+    return w
+      .fetch("/api/angeles/checkout", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      .then(function (response) {
+        return response.json().then(function (body) {
+          if (!response.ok || !body || typeof body.checkout_url !== "string") throw new Error("checkout");
+          return body.checkout_url;
+        });
+      })
+      .then(function (checkoutUrl) {
+        if (popup && !popup.closed) popup.location = checkoutUrl;
+        else w.location.href = checkoutUrl;
+      })
+      .catch(function () {
+        if (popup && !popup.closed) popup.close();
+        w.alert("No se pudo abrir el pago. Inténtalo de nuevo.");
+      });
+  }
+
   d.addEventListener(
     "click",
     function (event) {
@@ -106,11 +133,14 @@
       if (!a || !a.href) return;
       var kind = a.getAttribute("data-angeles-checkout") || checkoutKind(a.href);
       if (!kind) return;
+      event.preventDefault();
       if (typeof w.angelesCheckoutUrl === "function") a.href = w.angelesCheckoutUrl(kind);
       if (w.AngelesTrack) {
         var price = (w.ANGELES_PRICES && w.ANGELES_PRICES[kind]) || (kind === "brd" ? 19 : 27);
         w.AngelesTrack.initiateCheckout(price);
       }
+      var popup = a.target === "_blank" ? w.open("about:blank", "_blank") : null;
+      openAttributedCheckout(kind, popup);
     },
     true,
   );
