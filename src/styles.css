@@ -144,8 +144,16 @@
     font-family: var(--font-sora);
     background: #0d2a52;
     background-image:
-      radial-gradient(ellipse 120% 60% at 50% 100%, rgba(120, 170, 220, 0.28) 0%, rgba(13, 42, 82, 0) 70%),
-      radial-gradient(ellipse 90% 50% at 15% 20%, rgba(90, 140, 200, 0.22) 0%, rgba(13, 42, 82, 0) 65%),
+      radial-gradient(
+        ellipse 120% 60% at 50% 100%,
+        rgba(120, 170, 220, 0.28) 0%,
+        rgba(13, 42, 82, 0) 70%
+      ),
+      radial-gradient(
+        ellipse 90% 50% at 15% 20%,
+        rgba(90, 140, 200, 0.22) 0%,
+        rgba(13, 42, 82, 0) 65%
+      ),
       linear-gradient(180deg, #0b2144 0%, #143763 45%, #1b4a7d 100%);
     background-attachment: fixed;
     color: #fff;
@@ -618,6 +626,185 @@
   font: 12px / 1.6 sans-serif;
   color: #bcd6ea;
   text-align: center;
+}
+
+/* offer catalog: always one column */
+.offer-catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.offer-kicker {
+  text-align: center;
+  color: #ffd700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.offer-title {
+  text-align: center;
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.offer-note {
+  text-align: center;
+  color: #bcd6ea;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.offer-card {
+  background: linear-gradient(180deg, rgba(20, 55, 99, 0.95), rgba(11, 33, 68, 0.95));
+  border: 2px solid rgba(255, 215, 0, 0.55);
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.12);
+}
+
+.offer-card.featured {
+  border-color: #ffd700;
+  box-shadow: 0 0 28px rgba(255, 215, 0, 0.28);
+}
+
+.offer-badge {
+  display: inline-block;
+  background: #ffd700;
+  color: #1a1400;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.offer-card h4 {
+  margin: 0 0 6px;
+  color: #ffd700;
+  font-size: 22px;
+}
+
+.offer-card ul {
+  padding-left: 18px;
+  color: #eaf3ff;
+  line-height: 1.45;
+}
+
+.offer-card .angel-cta {
+  margin-top: 14px;
+}
+
+.offer-card .angel-cta:disabled,
+.app-card .angel-cta:disabled {
+  animation: none;
+  opacity: 0.7;
+  cursor: not-allowed;
+  background: #5b6b7c;
+  box-shadow: none;
+}
+
+.app-wrap {
+  max-width: 460px;
+}
+
+.app-card {
+  background: rgba(11, 33, 68, 0.82);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: 0 0 24px rgba(143, 211, 239, 0.12);
+}
+
+.app-card h2,
+.app-card h3 {
+  color: #ffd700;
+}
+
+.app-card.locked {
+  opacity: 0.92;
+}
+
+.angel-card-face {
+  display: none;
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  background: radial-gradient(circle at top, rgba(255, 215, 0, 0.18), rgba(13, 42, 82, 0.2));
+}
+
+.angel-reveal.open .angel-card-face {
+  display: block;
+  animation: angelFichaIn 0.7s ease both;
+}
+
+.journey-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.journey-tabs button {
+  border: 1px solid #ffd700;
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.journey-tabs button.active {
+  background: #ffd700;
+  color: #1a1400;
+}
+
+.journey-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 4px 0;
+}
+
+.journey-check input {
+  width: 20px;
+  height: 20px;
+}
+
+.audio-row audio {
+  width: 100%;
+}
+
+.print-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  color: #10233f;
+  background: #fff;
+}
+
+.print-toolbar {
+  margin-bottom: 18px;
+}
+
+.print-disclaimer {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #556078;
+}
+
+@media print {
+  .print-toolbar {
+    display: none;
+  }
+  .print-page {
+    padding: 0;
+  }
 }
 
 @media (max-width: 360px) {
