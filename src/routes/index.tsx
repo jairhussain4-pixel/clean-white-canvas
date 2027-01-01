@@ -1,14 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { GuardianAngelApp } from "@/components/GuardianAngelApp";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Página Branca" },
-      { name: "description", content: "Um projeto com uma página branca." },
-      { property: "og:title", content: "Página Branca" },
-      { property: "og:description", content: "Um projeto com uma página branca." },
+      { title: "Guardian Angel Test" },
+      {
+        name: "description",
+        content: "This 30-second test reveals your Guardian Angel and tunes you in to him.",
+      },
+      { property: "og:title", content: "Guardian Angel Test" },
+      {
+        property: "og:description",
+        content: "This 30-second test reveals your Guardian Angel and tunes you in to him.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -17,5 +23,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <main aria-label="Página branca" className="min-h-screen bg-background" />;
+  return <GuardianAngelApp />;
 }
