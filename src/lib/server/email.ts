@@ -40,15 +40,34 @@ export function buildDeliveryHtml(buyer: BuyerRecord, origin: string): string {
   const name = escapeHtml(buyer.firstName || "friend");
   return `<!doctype html>
 <html>
-  <body style="font-family:Georgia,serif;background:#0b2144;color:#f4f7fb;padding:24px;">
-    <h1 style="color:#ffd700;">${name}, your Guardian Angel reading is ready</h1>
-    <p>Thank you for choosing ${TIER_NAME[buyer.tier]}. Your items are listed below. You can download them directly, and you can also open the member app.</p>
+  <body>
+    <p>Hello ${name},</p>
+    <p>Your ${TIER_NAME[buyer.tier]} purchase is confirmed. Here are your downloads and access links:</p>
     <ul>${items}</ul>
-    <p><a href="${origin}/app/enter" style="display:inline-block;background:#19a10b;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;">Open Your Interactive Angel Sanctuary</a></p>
+    <p>Member access: <a href="${escapeHtml(origin)}/app/enter">Open the member app</a>. Use the email address from your purchase.</p>
     <p>${DISCLAIMER}</p>
-    <p>Unconditional 30-day guarantee. Need help? Write to ${SUPPORT_EMAIL}.</p>
+    <p>Need help? Reply to this email or write to ${SUPPORT_EMAIL}.</p>
+    <p>Guardian Angel Reading</p>
   </body>
 </html>`;
+}
+
+export function buildDeliveryText(buyer: BuyerRecord, origin: string): string {
+  const items = deliverablesForTier(buyer.tier).map((item) => {
+    const href = item.personalized && item.kind !== "app"
+      ? `${origin}${printPath(buyer.printToken, item.slug)}`
+      : `${origin}${item.fileUrl}`;
+    return `${item.title} — ${item.description}\n${href}`;
+  }).join("\n\n");
+  return [
+    `Hello ${buyer.firstName || "friend"},`,
+    `Your ${TIER_NAME[buyer.tier]} purchase is confirmed. Here are your downloads and access links:`,
+    items,
+    `Member access: ${origin}/app/enter\nUse the email address from your purchase.`,
+    DISCLAIMER,
+    `Need help? Reply to this email or write to ${SUPPORT_EMAIL}.`,
+    "Guardian Angel Reading",
+  ].join("\n\n");
 }
 
 export async function sendDeliveryEmail(
@@ -73,8 +92,10 @@ export async function sendDeliveryEmail(
       body: JSON.stringify({
         sender: { name: EMAIL_SENDER_NAME, email: EMAIL_SENDER_ADDRESS },
         to: [{ email: buyer.email, name: buyer.firstName || buyer.email }],
-        subject: `${buyer.firstName || "Friend"}, Your Guardian Angel Frequency Map (${TIER_NAME[buyer.tier]}) Is Ready`,
+        subject: `Your ${TIER_NAME[buyer.tier]} purchase: downloads and access`,
         htmlContent: buildDeliveryHtml(buyer, origin),
+        textContent: buildDeliveryText(buyer, origin),
+        replyTo: { name: EMAIL_SENDER_NAME, email: SUPPORT_EMAIL },
         // A single payment tag keeps Brevo's event.tag unambiguous on retries.
         tags: [paymentTag(paymentId)],
         headers: {
