@@ -52,7 +52,7 @@ export const DISCLAIMER =
   "For spiritual, inspirational, and entertainment purposes only. Results are not guaranteed and this material does not replace medical, legal, or financial advice.";
 
 /** Leave empty until the owner adds the real IDs. Tracking stays off while empty. */
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "2072815836722059";
 export const UTMIFY_PIXEL_ID = "";
 
 export const APP_SESSION_COOKIE = "ga_session";
