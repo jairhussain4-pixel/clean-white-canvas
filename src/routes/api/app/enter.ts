@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { enterWithEmail } from "@/lib/server/access";
 import { isEmail, json } from "@/lib/server/http";
-import { sessionCookie, signSession } from "@/lib/server/session";
+import { payloadFromBuyer, sessionCookie, signSession } from "@/lib/server/session";
 
 export const Route = createFileRoute("/api/app/enter")({
   server: {
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/api/app/enter")({
           return json({ ok: false, error: "Enter a valid email." }, 400);
         }
         const buyer = await enterWithEmail(email);
-        const cookie = sessionCookie(await signSession(buyer.email));
+        const cookie = sessionCookie(await signSession(payloadFromBuyer(buyer)));
         return json(
           {
             ok: true,

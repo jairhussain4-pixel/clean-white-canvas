@@ -3,14 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { sendPurchaseCapi } from "@/lib/server/capi";
 import { sendDeliveryEmail } from "@/lib/server/email";
 import { originFrom } from "@/lib/server/http";
+import { deliveryAlreadySent } from "@/lib/server/idempotency";
 import { parsePaymentEvent } from "@/lib/server/payment";
-import {
-  getQuizSnapshot,
-  markPayment,
-  markPaymentCapi,
-  markPaymentEmailed,
-  upsertBuyer,
-} from "@/lib/server/store";
+import { buyerFromSession, payloadFromBuyer } from "@/lib/server/session";
 import { verifyWhopWebhook } from "@/lib/server/webhook";
 
 export const Route = createFileRoute("/api/public/whop-webhook")({
@@ -36,35 +31,33 @@ export const Route = createFileRoute("/api/public/whop-webhook")({
         if (!payment || !payment.paid || !payment.tier) {
           return Response.json({ ok: true, ignored: true });
         }
-        const quiz = await getQuizSnapshot(payment.email);
-        const buyer = await upsertBuyer(payment.email, {
-          tier: payment.tier,
-          paidTier: payment.tier,
-          firstName: payment.firstName || quiz?.firstName || "",
-          sign: payment.sign || quiz?.sign || "",
-          birthDate: payment.birthDate || quiz?.birthDate || "",
-        });
-        const flags = await markPayment(payment.paymentId, payment.email, payment.tier);
-        if (!flags.alreadyEmailed) {
-          const sent = await sendDeliveryEmail(buyer, originFrom(request));
-          if (sent) {
-            await markPaymentEmailed(payment.paymentId);
-          }
-        }
-        if (!flags.alreadyCapi) {
-          const fbp = payment.fbp || quiz?.fbp;
-          const fbc = payment.fbc || quiz?.fbc;
-          const sent = await sendPurchaseCapi({
-            paymentId: payment.paymentId,
+        const buyer = await buyerFromSession(
+          payloadFromBuyer({
             email: payment.email,
             tier: payment.tier,
-            ...(fbp ? { fbp } : {}),
-            ...(fbc ? { fbc } : {}),
-          });
-          if (sent) {
-            await markPaymentCapi(payment.paymentId);
+            paidTier: payment.tier,
+            firstName: payment.firstName ?? "",
+            sign: payment.sign ?? "",
+            birthDate: payment.birthDate ?? "",
+          }),
+        );
+        const alreadySent = await deliveryAlreadySent(payment.email, payment.paymentId);
+        if (alreadySent === null) {
+          return Response.json({ ok: false, error: "delivery lookup failed" }, { status: 500 });
+        }
+        if (!alreadySent) {
+          const sent = await sendDeliveryEmail(buyer, originFrom(request), payment.paymentId);
+          if (!sent && process.env["BREVO_API_KEY"]?.trim()) {
+            return Response.json({ ok: false, error: "delivery email failed" }, { status: 500 });
           }
         }
+        await sendPurchaseCapi({
+          paymentId: payment.paymentId,
+          email: payment.email,
+          tier: payment.tier,
+          ...(payment.fbp ? { fbp: payment.fbp } : {}),
+          ...(payment.fbc ? { fbc: payment.fbc } : {}),
+        });
         return Response.json({ ok: true });
       },
     },
