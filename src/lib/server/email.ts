@@ -7,7 +7,8 @@ import {
   TIER_NAME,
   type TierId,
 } from "@/config/offer";
-import type { BuyerRecord } from "@/lib/server/store";
+import type { BuyerRecord } from "@/lib/buyer-types";
+import { paymentIdempotencyUuid, paymentTag } from "@/lib/server/idempotency";
 
 export function deliveryTag(tier: TierId): string {
   return `guardian-angel-delivery-t${tier}`;
@@ -36,7 +37,11 @@ export function buildDeliveryHtml(buyer: BuyerRecord, origin: string): string {
 </html>`;
 }
 
-export async function sendDeliveryEmail(buyer: BuyerRecord, origin: string): Promise<boolean> {
+export async function sendDeliveryEmail(
+  buyer: BuyerRecord,
+  origin: string,
+  paymentId: string,
+): Promise<boolean> {
   const apiKey = process.env["BREVO_API_KEY"]?.trim();
   if (!apiKey) {
     return false;
@@ -53,8 +58,19 @@ export async function sendDeliveryEmail(buyer: BuyerRecord, origin: string): Pro
       to: [{ email: buyer.email, name: buyer.firstName || buyer.email }],
       subject: `${buyer.firstName || "Friend"}, Your Guardian Angel Frequency Map (${TIER_NAME[buyer.tier]}) Is Ready`,
       htmlContent: buildDeliveryHtml(buyer, origin),
-      tags: [deliveryTag(buyer.tier)],
+      tags: [deliveryTag(buyer.tier), paymentTag(paymentId)],
+      headers: {
+        idempotencyKey: await paymentIdempotencyUuid(paymentId),
+      },
     }),
   });
-  return response.ok;
+  if (response.ok) {
+    return true;
+  }
+  try {
+    const payload = (await response.json()) as { code?: string };
+    return payload.code === "duplicate_parameter";
+  } catch {
+    return false;
+  }
 }

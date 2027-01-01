@@ -13,8 +13,14 @@ import {
   isPlanConfigured,
   type TierId,
 } from "@/config/offer";
-import type { BuyerRecord, JourneyEntry } from "@/lib/buyer-types";
+import type { AngelSign, BuyerRecord, JourneyEntry } from "@/lib/buyer-types";
 import { TUNING_JOURNEY, askAngel, buildReading, dailyBlessing, monthlyReading } from "@/lib/angel";
+import {
+  readLocalJourney,
+  readLocalSigns,
+  writeLocalJourney,
+  writeLocalSigns,
+} from "@/lib/local-progress";
 
 const SIGNS = [
   "Aries",
@@ -58,7 +64,11 @@ export function MemberApp() {
         window.location.href = "/app/enter";
         return;
       }
-      setBuyer(record);
+      setBuyer({
+        ...record,
+        journey: readLocalJourney(record.email),
+        signs: readLocalSigns(record.email),
+      });
       setFirstName(record.firstName);
       setSign(record.sign || "Aries");
       setBirthDate(record.birthDate);
@@ -101,35 +111,34 @@ export function MemberApp() {
     });
     const data = (await response.json()) as { buyer?: BuyerRecord };
     if (data.buyer) {
-      setBuyer(data.buyer);
+      setBuyer({
+        ...data.buyer,
+        journey: readLocalJourney(data.buyer.email),
+        signs: readLocalSigns(data.buyer.email),
+      });
     }
   };
 
   const saveJourney = async (day: number, entry: JourneyEntry) => {
-    const response = await fetch("/api/app/journey", {
-      method: "POST",
-      credentials: "include",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ day, entry }),
-    });
-    const data = (await response.json()) as { buyer?: BuyerRecord };
-    if (data.buyer) {
-      setBuyer(data.buyer);
-    }
+    const journey = { ...buyer.journey, [String(day)]: entry };
+    writeLocalJourney(buyer.email, journey);
+    setBuyer({ ...buyer, journey });
   };
 
   const saveSign = async () => {
-    const response = await fetch("/api/app/signs", {
-      method: "POST",
-      credentials: "include",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text: signText }),
-    });
-    const data = (await response.json()) as { buyer?: BuyerRecord };
-    if (data.buyer) {
-      setBuyer(data.buyer);
-      setSignText("");
+    const text = signText.trim();
+    if (!text) {
+      return;
     }
+    const next: AngelSign = {
+      id: `${Date.now()}`,
+      text,
+      createdAt: new Date().toISOString(),
+    };
+    const signs = [next, ...buyer.signs].slice(0, 100);
+    writeLocalSigns(buyer.email, signs);
+    setBuyer({ ...buyer, signs });
+    setSignText("");
   };
 
   const upgrade = (tier: TierId) => {
