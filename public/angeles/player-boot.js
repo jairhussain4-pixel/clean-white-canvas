@@ -23,9 +23,15 @@
       ".angeles-resume button{border:0;border-radius:999px;padding:10px 18px;background:#deb12c;color:#111;cursor:pointer}" +
       ".angeles-fakebar{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.18);z-index:2}" +
       ".angeles-fakebar>i{display:block;height:100%;width:0;background:#deb12c}" +
-      ".angeles-cta{display:none;flex-direction:column;gap:12px;align-items:center;margin:18px auto 8px;max-width:400px}" +
+      ".personalized-video-container,.personalized-video-container-p2,.video-p2-section>div{flex-direction:column;align-items:center}" +
+      ".angeles-cta{display:none;flex-direction:column;gap:14px;align-items:stretch;width:100%;max-width:400px;margin:18px auto 28px;padding:0 4px;box-sizing:border-box}" +
       ".angeles-cta.is-visible{display:flex}" +
-      ".angeles-cta a{display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:16px 28px;border-radius:38px;background:#22c830;color:#fff;font:600 22px/1.2 Inter,Sora,sans-serif;text-decoration:none;animation:angeles-pulse 1.2s infinite}" +
+      ".angeles-offer{width:100%;padding:18px 16px 16px;border-radius:16px;background:rgba(7,14,36,.78);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 28px rgba(0,0,0,.28);text-align:center;color:#fff;box-sizing:border-box}" +
+      ".angeles-offer-name{margin:0 0 8px;font:700 20px/1.3 Sora,Inter,sans-serif;color:#fff}" +
+      ".angeles-offer-price{margin:0;font:800 32px/1.15 Inter,Sora,sans-serif;color:#fff}" +
+      ".angeles-offer-note{margin:6px 0 14px;font:500 14px/1.35 Inter,Sora,sans-serif;color:#d5e4ff}" +
+      ".angeles-cta a{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:14px 20px;border-radius:38px;background:#22c830;color:#fff;font:700 20px/1.2 Inter,Sora,sans-serif;text-decoration:none;animation:angeles-pulse 1.2s infinite;box-sizing:border-box}" +
+      "@media (max-width:420px){.angeles-offer-name{font-size:18px}.angeles-offer-price{font-size:28px}.angeles-cta a{font-size:18px}}" +
       "@keyframes angeles-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}";
     d.head.appendChild(style);
   }
@@ -116,16 +122,52 @@
       cta = d.createElement("div");
       cta.className = "angeles-cta";
       cta.id = "angeles-cta-" + config.id;
-      for (var i = 0; i < (config.ctaCount || 3); i++) {
+      var offers =
+        (w.ANGELES_OFFERS && w.ANGELES_OFFERS.vsl2) ||
+        [
+          {
+            kind: "vsl2",
+            name: "Mapa del Ángel de la Guarda",
+            price: (w.ANGELES_PRICES && w.ANGELES_PRICES.vsl2) || 27,
+            billing: "Pago único",
+            cta: "Comprar ahora",
+          },
+        ];
+      for (var i = 0; i < offers.length; i++) {
+        var plan = offers[i] || {};
+        var kind = plan.kind || "vsl2";
+        var card = d.createElement("article");
+        card.className = "angeles-offer";
+        var name = d.createElement("h3");
+        name.className = "angeles-offer-name";
+        name.textContent = plan.name || "Mapa del Ángel de la Guarda";
+        var price = d.createElement("p");
+        price.className = "angeles-offer-price";
+        var amount = plan.price != null ? plan.price : (w.ANGELES_PRICES && w.ANGELES_PRICES[kind]) || 27;
+        price.textContent = "$" + amount;
+        var note = d.createElement("p");
+        note.className = "angeles-offer-note";
+        note.textContent = plan.billing || "Pago único";
         var a = d.createElement("a");
-        a.href = typeof w.angelesCheckoutUrl === "function" ? w.angelesCheckoutUrl("vsl2") : "#";
+        a.href = typeof w.angelesCheckoutUrl === "function" ? w.angelesCheckoutUrl(kind) : "#";
         a.target = "_blank";
         a.rel = "noopener";
-        a.textContent = "Comprar ahora";
-        a.setAttribute("data-angeles-checkout", "vsl2");
-        cta.appendChild(a);
+        a.textContent = plan.cta || "Comprar ahora";
+        a.setAttribute("data-angeles-checkout", kind);
+        card.appendChild(name);
+        card.appendChild(price);
+        card.appendChild(note);
+        card.appendChild(a);
+        cta.appendChild(card);
       }
-      host.parentNode && host.parentNode.appendChild(cta);
+      // Keep the offer in the same column as the VSL. The cloned page uses a flex row
+      // around the player, so a sibling CTA would sit beside the video on desktop.
+      host.appendChild(cta);
+      if (host.parentNode && host.parentNode.style) {
+        host.parentNode.style.display = "flex";
+        host.parentNode.style.flexDirection = "column";
+        host.parentNode.style.alignItems = "center";
+      }
     }
 
     var maxTime = 0;
