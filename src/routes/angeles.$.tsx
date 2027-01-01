@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { AngelesStaticPreview } from "@/components/angeles/AngelesStaticPreview";
+
 export const Route = createFileRoute("/angeles/$")({
   server: {
     handlers: {
@@ -9,4 +11,10 @@ export const Route = createFileRoute("/angeles/$")({
       },
     },
   },
+  component: AngelesSplatRoute,
 });
+
+function AngelesSplatRoute() {
+  const { _splat } = Route.useParams();
+  return <AngelesStaticPreview splat={_splat ?? ""} />;
+}
