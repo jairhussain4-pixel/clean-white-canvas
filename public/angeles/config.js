@@ -1,6 +1,6 @@
 /* Angeles funnel config. Change ANGELES_VIDEO_BASE when the videos are hosted. */
 (function (w) {
-  w.ANGELES_VIDEO_BASE = "https://VIDEO_BASE_PLACEHOLDER/";
+  w.ANGELES_VIDEO_BASE = "https://durable-seashell-newt-78.hostingersite.com/media/angeles/";
   w.ANGELES_CHECKOUTS = {
     vsl2: "https://pay.cakto.com.br/nkbs7mv",
     brd: "https://pay.hotmart.com/F104130064X?off=z1wnmgj0&checkoutMode=10",
