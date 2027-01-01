@@ -69,7 +69,9 @@ export async function processPaidSale(payment: ParsedPayment, raw: unknown, orig
   const match = await findSession(db, payment);
   // Keep a match stored by an earlier attempt if this attempt cannot find one.
   const session = match?.session ?? (previous?.session_id ? await sessionById(db, previous.session_id) : undefined);
-  const awaitReturn = !session && !previous &&
+  const carriesCampaign = ["utm_source", "utm_campaign", "src", "sck", "fbclid", "fbc"]
+    .some((key) => typeof payment.metadata[key] === "string");
+  const awaitReturn = !session && !carriesCampaign && !previous &&
     Date.now() - new Date(payment.paidAt).getTime() < ATTRIBUTION_GRACE_MS;
   const metadata: Record<string, unknown> = { ...(session ?? {}), ...payment.metadata };
   const firstName = payment.firstName ?? session?.first_name ?? "";

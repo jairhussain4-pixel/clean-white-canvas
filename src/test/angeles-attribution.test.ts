@@ -49,27 +49,27 @@ describe("angeles landing attribution", () => {
       string,
       string
     >;
-    expect(stored.utm_source).toBe("FB");
-    expect(stored.utm_campaign).toBe("CampanhaTesteUtms|00000000000000001");
-    expect(stored.utm_id).toBe("utm-1");
-    expect(stored.fbclid).toBe("fbclidTest123");
-    expect(stored.fbc).toMatch(/^fb\.1\.\d+\.fbclidTest123$/);
-    expect(stored.fbp).toMatch(/^fb\.1\./);
-    expect(stored.event_source_url).toContain("utm_source=FB");
+    expect(stored["utm_source"]).toBe("FB");
+    expect(stored["utm_campaign"]).toBe("CampanhaTesteUtms|00000000000000001");
+    expect(stored["utm_id"]).toBe("utm-1");
+    expect(stored["fbclid"]).toBe("fbclidTest123");
+    expect(stored["fbc"]).toMatch(/^fb\.1\.\d+\.fbclidTest123$/);
+    expect(stored["fbp"]).toMatch(/^fb\.1\./);
+    expect(stored["event_source_url"]).toContain("utm_source=FB");
 
     window.history.replaceState({}, "", "/angeles/quiz");
     const again = window.AngelesTrack.captureTracking();
-    expect(again.utm_campaign).toBe("CampanhaTesteUtms|00000000000000001");
-    expect(again.fbclid).toBe("fbclidTest123");
-    expect(again.fbc).toBe(stored.fbc);
-    expect(again.event_source_url).toBe(stored.event_source_url);
+    expect(again["utm_campaign"]).toBe("CampanhaTesteUtms|00000000000000001");
+    expect(again["fbclid"]).toBe("fbclidTest123");
+    expect(again["fbc"]).toBe(stored["fbc"]);
+    expect(again["event_source_url"]).toBe(stored["event_source_url"]);
 
     const payload = window.angelesCheckoutPayload("vsl2");
-    expect(payload.utm_source).toBe("FB");
-    expect(payload.fbclid).toBe("fbclidTest123");
-    expect(payload.fbc).toBe(stored.fbc);
-    expect(payload.fbp).toBe(stored.fbp);
-    expect(payload.event_source_url).toBe(stored.event_source_url);
+    expect(payload["utm_source"]).toBe("FB");
+    expect(payload["fbclid"]).toBe("fbclidTest123");
+    expect(payload["fbc"]).toBe(stored["fbc"]);
+    expect(payload["fbp"]).toBe(stored["fbp"]);
+    expect(payload["event_source_url"]).toBe(stored["event_source_url"]);
   });
 
   it("does not block the Angeles checkout request when competitor UTMify hosts are blocked", () => {
@@ -173,9 +173,9 @@ describe("angeles paid sale destinations", () => {
     const order = buildUtmifyOrder(payment, payment.metadata);
     expect(order.products[0]?.id).toBe("prod_Vn7Qa91ZRWHH1");
     expect(order.products[0]?.name).toBe("Mapa del Ángel de la Guarda");
-    expect(order.trackingParameters.utm_source).toBe("FB");
-    expect(order.trackingParameters.utm_campaign).toBe("CampanhaTesteUtms|00000000000000001");
-    expect(order.trackingParameters.utm_id).toBe("utm-1");
+    expect(order.trackingParameters["utm_source"]).toBe("FB");
+    expect(order.trackingParameters["utm_campaign"]).toBe("CampanhaTesteUtms|00000000000000001");
+    expect(order.trackingParameters["utm_id"]).toBe("utm-1");
   });
 });
 

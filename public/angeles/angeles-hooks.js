@@ -101,7 +101,7 @@
     });
   }
 
-  function openAttributedCheckout(kind, popup) {
+  function openAttributedCheckout(kind, popup, fallbackUrl) {
     var payload =
       typeof w.angelesCheckoutPayload === "function"
         ? w.angelesCheckoutPayload(kind)
@@ -123,6 +123,13 @@
         else w.location.href = checkoutUrl;
       })
       .catch(function () {
+        // Never lose a sale: if the attributed checkout cannot be created, open the fixed
+        // checkout link. The return visit then links the payment to this campaign session.
+        if (fallbackUrl && fallbackUrl.indexOf("https://whop.com/checkout/") === 0) {
+          if (popup && !popup.closed) popup.location = fallbackUrl;
+          else w.location.href = fallbackUrl;
+          return;
+        }
         if (popup && !popup.closed) popup.close();
         w.alert("No se pudo abrir el pago. Inténtalo de nuevo.");
       });
@@ -142,7 +149,7 @@
         w.AngelesTrack.initiateCheckout(price);
       }
       var popup = a.target === "_blank" ? w.open("about:blank", "_blank") : null;
-      openAttributedCheckout(kind, popup);
+      openAttributedCheckout(kind, popup, a.href);
     },
     true,
   );

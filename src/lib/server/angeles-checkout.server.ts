@@ -19,9 +19,11 @@ export async function createAngelesCheckout(
 ): Promise<string | null> {
   const apiKey = process.env["WHOP_API_KEY"]?.trim();
   if (!apiKey) return null;
+  const ip = clientIp(request);
+  const userAgent = request.headers.get("user-agent");
   const metadata = buildAngelesCheckoutMetadata(kind, input, {
-    ip: clientIp(request),
-    userAgent: request.headers.get("user-agent") ?? undefined,
+    ...(ip ? { ip } : {}),
+    ...(userAgent ? { userAgent } : {}),
   });
   const response = await fetch("https://api.whop.com/api/v1/checkout_configurations", {
     method: "POST",
