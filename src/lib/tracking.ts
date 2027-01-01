@@ -33,7 +33,11 @@ export function captureTracking(): CheckoutMetadata {
   assign("utm_term", params.get("utm_term") ?? stored.utm_term);
   assign("utm_content", params.get("utm_content") ?? stored.utm_content);
   assign("fbp", readCookie("_fbp") ?? stored.fbp);
-  assign("fbc", readCookie("_fbc") ?? params.get("fbclid") ?? stored.fbc);
+  // Meta expects _fbc in the form fb.1.<timestamp>.<fbclid> when the visitor arrives
+  // with a fbclid but the cookie has not been written yet.
+  const fbclid = params.get("fbclid");
+  const generatedFbc = fbclid ? `fb.1.${Date.now()}.${fbclid}` : undefined;
+  assign("fbc", readCookie("_fbc") ?? generatedFbc ?? stored.fbc);
   window.localStorage.setItem(TRACKING_STORAGE_KEY, JSON.stringify(next));
   return next;
 }

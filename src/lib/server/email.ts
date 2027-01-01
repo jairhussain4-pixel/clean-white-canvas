@@ -14,16 +14,30 @@ export function deliveryTag(tier: TierId): string {
   return `guardian-angel-delivery-t${tier}`;
 }
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character] ?? character;
+  });
+}
+
 export function buildDeliveryHtml(buyer: BuyerRecord, origin: string): string {
   const items = deliverablesForTier(buyer.tier)
     .map((item) => {
-      const href = item.personalized
-        ? `${origin}${printPath(buyer.printToken, item.slug)}`
-        : `${origin}${item.fileUrl}`;
-      return `<li><a href="${href}">${item.title}</a> — ${item.description}</li>`;
+      const href =
+        item.personalized && item.kind !== "app"
+          ? `${origin}${printPath(buyer.printToken, item.slug)}`
+          : `${origin}${item.fileUrl}`;
+      return `<li><a href="${escapeHtml(href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.description)}</li>`;
     })
     .join("");
-  const name = buyer.firstName || "friend";
+  const name = escapeHtml(buyer.firstName || "friend");
   return `<!doctype html>
 <html>
   <body style="font-family:Georgia,serif;background:#0b2144;color:#f4f7fb;padding:24px;">
@@ -43,34 +57,39 @@ export async function sendDeliveryEmail(
   paymentId: string,
 ): Promise<boolean> {
   const apiKey = process.env["BREVO_API_KEY"]?.trim();
-  if (!apiKey) {
+  const lovableKey = process.env["LOVABLE_API_KEY"]?.trim();
+  if (!apiKey || !lovableKey) {
     return false;
   }
-  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "api-key": apiKey,
-      "content-type": "application/json",
-      accept: "application/json",
-    },
-    body: JSON.stringify({
-      sender: { name: EMAIL_SENDER_NAME, email: EMAIL_SENDER_ADDRESS },
-      to: [{ email: buyer.email, name: buyer.firstName || buyer.email }],
-      subject: `${buyer.firstName || "Friend"}, Your Guardian Angel Frequency Map (${TIER_NAME[buyer.tier]}) Is Ready`,
-      htmlContent: buildDeliveryHtml(buyer, origin),
-      tags: [deliveryTag(buyer.tier), paymentTag(paymentId)],
-      headers: {
-        idempotencyKey: await paymentIdempotencyUuid(paymentId),
-      },
-    }),
-  });
-  if (response.ok) {
-    return true;
-  }
   try {
-    const payload = (await response.json()) as { code?: string };
-    return payload.code === "duplicate_parameter";
+    const response = await fetch("https://connector-gateway.lovable.dev/brevo/smtp/email", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${lovableKey}`,
+        "X-Connection-Api-Key": apiKey,
+        "content-type": "application/json",
+        accept: "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: EMAIL_SENDER_NAME, email: EMAIL_SENDER_ADDRESS },
+        to: [{ email: buyer.email, name: buyer.firstName || buyer.email }],
+        subject: `${buyer.firstName || "Friend"}, Your Guardian Angel Frequency Map (${TIER_NAME[buyer.tier]}) Is Ready`,
+        htmlContent: buildDeliveryHtml(buyer, origin),
+        // A single payment tag keeps Brevo's event.tag unambiguous on retries.
+        tags: [paymentTag(paymentId)],
+        headers: {
+          idempotencyKey: await paymentIdempotencyUuid(paymentId),
+        },
+      }),
+    });
+    if (response.ok) {
+      return true;
+    }
+    const errorBody = await response.text();
+    console.error(`Brevo delivery failed [${response.status}]: ${errorBody}`);
+    return false;
   } catch {
+    console.error("Brevo delivery failed: network or response error");
     return false;
   }
 }

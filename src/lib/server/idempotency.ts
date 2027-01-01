@@ -31,20 +31,26 @@ export async function deliveryAlreadySent(
   paymentId: string,
 ): Promise<boolean | null> {
   const apiKey = process.env["BREVO_API_KEY"]?.trim();
-  if (!apiKey) {
-    return false;
+  const lovableKey = process.env["LOVABLE_API_KEY"]?.trim();
+  if (!apiKey || !lovableKey) {
+    return null;
   }
   const tag = paymentTag(paymentId);
-  const url = new URL("https://api.brevo.com/v3/smtp/statistics/events");
+  const url = new URL("https://connector-gateway.lovable.dev/brevo/smtp/statistics/events");
   url.searchParams.set("email", email);
   url.searchParams.set("days", "90");
   url.searchParams.set("limit", "100");
   url.searchParams.set("tags", JSON.stringify([tag]));
   try {
     const response = await fetch(url, {
-      headers: { "api-key": apiKey, accept: "application/json" },
+      headers: {
+        Authorization: `Bearer ${lovableKey}`,
+        "X-Connection-Api-Key": apiKey,
+        accept: "application/json",
+      },
     });
     if (!response.ok) {
+      console.error(`Brevo delivery lookup failed [${response.status}]: ${await response.text()}`);
       return null;
     }
     const data = (await response.json()) as { events?: Array<{ tag?: string; email?: string }> };

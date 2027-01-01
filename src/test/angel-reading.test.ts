@@ -68,7 +68,10 @@ describe("offer catalog and gating", () => {
     });
     expect(PRODUCT_IDS.t27).toBe("prod_KYsA6bwJ9rJ29");
     expect(isPlanConfigured(77)).toBe(true);
-    expect(buildCheckoutUrl(77, { email: "a@b.com" })).toContain("plan_qV05sVwUBFlmM");
+    expect(buildCheckoutUrl(77, { email: "a@b.com" })).toContain(
+      "https://whop.com/checkout/ch_fTcsxcJHUwxXvTT/",
+    );
+    expect(buildCheckoutUrl(77, { email: "a@b.com" })).toContain("email=a%40b.com");
   });
 
   it("gives higher tiers every lower-tier item", () => {

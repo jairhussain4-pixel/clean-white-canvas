@@ -12,6 +12,13 @@ export const PRODUCT_IDS = {
   t100: "prod_51f0Os4yeX1ru",
 } as const;
 
+export const CHECKOUT_IDS = {
+  t27: "ch_LPUJP9CNSyF3on5",
+  t47: "ch_91ba8TcXvaSIGVw",
+  t77: "ch_fTcsxcJHUwxXvTT",
+  t100: "ch_hGyPfc5rcO3osyF",
+} as const;
+
 export type PlanKey = keyof typeof PLAN_IDS;
 export type TierId = 27 | 47 | 77 | 100;
 
@@ -52,7 +59,7 @@ export const DISCLAIMER =
   "For spiritual, inspirational, and entertainment purposes only. Results are not guaranteed and this material does not replace medical, legal, or financial advice.";
 
 /** Leave empty until the owner adds the real IDs. Tracking stays off while empty. */
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "2072815836722059";
 export const UTMIFY_PIXEL_ID = "";
 
 export const APP_SESSION_COOKIE = "ga_session";
@@ -61,6 +68,10 @@ export const TRACKING_STORAGE_KEY = "ga_tracking";
 
 export function planIdForTier(tier: TierId): string {
   return PLAN_IDS[TIER_PLAN_KEY[tier]].trim();
+}
+
+export function checkoutIdForTier(tier: TierId): string {
+  return CHECKOUT_IDS[TIER_PLAN_KEY[tier]].trim();
 }
 
 export function isPlanConfigured(tier: TierId): boolean {
@@ -113,11 +124,11 @@ export interface CheckoutMetadata {
 }
 
 export function buildCheckoutUrl(tier: TierId, metadata: CheckoutMetadata): string | null {
-  const planId = planIdForTier(tier);
-  if (!planId) {
+  const checkoutId = checkoutIdForTier(tier);
+  if (!checkoutId) {
     return null;
   }
-  const url = new URL(`https://whop.com/checkout/${planId}`);
+  const url = new URL(`https://whop.com/checkout/${checkoutId}/`);
   if (metadata.email) {
     url.searchParams.set("email", metadata.email);
   }
