@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { hasSeenOffer, markOfferSeen, offerDelayMs } from "@/lib/offer-seen";
 
 import { HlsVideoPlayer } from "@/components/HlsVideoPlayer";
 import { OfferCatalog } from "@/components/offer/OfferCatalog";
@@ -97,11 +98,15 @@ export function GuardianAngelApp() {
     }
     const previewOffer =
       import.meta.env.DEV && new URLSearchParams(window.location.search).get("offer") === "1";
+    // A visitor who already reached the offer on an earlier visit sees the buy button at once.
     const offerTimer = window.setTimeout(
       () => {
         setShowOffer(true);
+        if (!previewOffer) {
+          markOfferSeen();
+        }
       },
-      previewOffer ? 0 : timings.ctaSeconds * 1000,
+      previewOffer ? 0 : offerDelayMs(hasSeenOffer(), timings.ctaSeconds),
     );
 
     const openRetention = () => {

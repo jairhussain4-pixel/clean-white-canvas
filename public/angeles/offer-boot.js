@@ -5,7 +5,29 @@
   var BASE = w.ANGELES_BASE_PATH || "/angeles";
   var STYLE_ID = "angeles-offer-boot-style";
   var players = null;
-  var revealed = false;
+  var SEEN_KEY = "angeles_offer_seen";
+  var saved = false;
+
+  // Remember in this browser that the visitor already reached the offer, so the
+  // buy button shows straight away when they come back to the video.
+  function readSeen() {
+    try {
+      return w.localStorage.getItem(SEEN_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveSeen() {
+    if (saved) return;
+    saved = true;
+    try {
+      w.localStorage.setItem(SEEN_KEY, "1");
+    } catch (e) {}
+  }
+
+  var revealed = readSeen();
+  saved = revealed;
 
   if (!d.getElementById(STYLE_ID)) {
     var style = d.createElement("style");
@@ -164,6 +186,9 @@
     if (!host || !host.querySelector(".angeles-player, video")) return;
     if (legacyVisible() || videoPastPitch(host) || d.querySelector(".angeles-cta.is-visible .angeles-offer")) {
       revealed = true;
+      // A video that failed to load also opens the offer; that is not "already watched".
+      var video = host.querySelector("video");
+      if (!video || !video.error) saveSeen();
     }
     if (legacyButtons().length) removeLegacy();
     if (revealed || properCard() || videoPastPitch(host)) ensureCard(host, revealed);
