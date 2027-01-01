@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      checkout_claims: {
+        Row: {
+          created_at: string
+          id: string
+          session_id: string
+          updated_at: string
+          whop_payment_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          session_id: string
+          updated_at?: string
+          whop_payment_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          session_id?: string
+          updated_at?: string
+          whop_payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checkout_claims_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "tracking_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tracking_events: {
         Row: {
           created_at: string

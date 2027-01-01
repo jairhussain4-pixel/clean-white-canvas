@@ -1,5 +1,5 @@
 import { META_PIXEL_ID } from "@/config/offer";
-import { captureTracking, readQuizProfile } from "@/lib/tracking";
+import { captureTracking, readQuizProfile, readStoredTracking } from "@/lib/tracking";
 import type { TrackingEvent } from "@/lib/tracking-event";
 
 type Pixel = (...args: unknown[]) => void;
@@ -53,4 +53,28 @@ export function trackBrowserEvent(
   };
   void send(0);
   return eventId;
+}
+
+/**
+ * Whop sends the buyer back with the payment ID in the address. Linking it to the session
+ * already stored in this browser keeps the campaign even when the payer used another e-mail.
+ */
+export function claimReturnedPayment(): void {
+  const params = new URLSearchParams(window.location.search);
+  const paymentId = params.get("payment_id");
+  const status = params.get("status") ?? params.get("checkout_status");
+  // Only a session that existed before this visit can carry the campaign of the sale.
+  const trackingSessionId = readStoredTracking().tracking_session_id;
+  if (!paymentId || !trackingSessionId || status === "failed" || status === "canceled") return;
+  const body = JSON.stringify({ paymentId, trackingSessionId });
+  const send = async (attempt: number): Promise<void> => {
+    try {
+      const response = await fetch("/api/tracking/claim", {
+        method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true,
+      });
+      if (response.ok || response.status < 500) return;
+    } catch { /* Retry a transport failure with the identical claim. */ }
+    if (attempt < 2) window.setTimeout(() => { void send(attempt + 1); }, 1000 * (attempt + 1));
+  };
+  void send(0);
 }

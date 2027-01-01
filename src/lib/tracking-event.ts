@@ -14,3 +14,7 @@ export const trackingEventSchema = z.object({
   value: z.number().nonnegative().optional(), currency: z.literal("USD").optional(),
 });
 export type TrackingEvent = z.infer<typeof trackingEventSchema>;
+export const checkoutClaimSchema = z.object({
+  paymentId: z.string().regex(/^pay_[A-Za-z0-9]{6,60}$/),
+  trackingSessionId: z.uuid(),
+});

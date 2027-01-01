@@ -8,6 +8,13 @@
       "when": 1798782254840,
       "tag": "0000_create_tracking_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798840253059,
+      "tag": "0001_create_checkout_claims",
+      "breakpoints": true
     }
   ]
 }

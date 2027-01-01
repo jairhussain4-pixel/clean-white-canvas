@@ -26,6 +26,7 @@ import { Route as ApiAppSessionRouteImport } from './routes/api/app/session'
 import { Route as ApiAppSignsRouteImport } from './routes/api/app/signs'
 import { Route as ApiCheckoutPrepareRouteImport } from './routes/api/checkout/prepare'
 import { Route as ApiPublicWhopWebhookRouteImport } from './routes/api/public/whop-webhook'
+import { Route as ApiTrackingClaimRouteImport } from './routes/api/tracking/claim'
 import { Route as ApiTrackingEventRouteImport } from './routes/api/tracking/event'
 import { Route as AppPrintTokenRouteImport } from './routes/app/print.$token'
 import { Route as AngelesAppPrintTokenRouteImport } from './routes/angeles/app/print.$token'
@@ -115,6 +116,11 @@ const ApiPublicWhopWebhookRoute = ApiPublicWhopWebhookRouteImport.update({
   path: '/api/public/whop-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTrackingClaimRoute = ApiTrackingClaimRouteImport.update({
+  id: '/api/tracking/claim',
+  path: '/api/tracking/claim',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTrackingEventRoute = ApiTrackingEventRouteImport.update({
   id: '/api/tracking/event',
   path: '/api/tracking/event',
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/api/app/signs': typeof ApiAppSignsRoute
   '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
   '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/tracking/claim': typeof ApiTrackingClaimRoute
   '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
   '/angeles/app/': typeof AngelesAppIndexRoute
@@ -170,6 +177,7 @@ export interface FileRoutesByTo {
   '/api/app/signs': typeof ApiAppSignsRoute
   '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
   '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/tracking/claim': typeof ApiTrackingClaimRoute
   '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
   '/angeles/app': typeof AngelesAppIndexRoute
@@ -193,6 +201,7 @@ export interface FileRoutesById {
   '/api/app/signs': typeof ApiAppSignsRoute
   '/api/checkout/prepare': typeof ApiCheckoutPrepareRoute
   '/api/public/whop-webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/tracking/claim': typeof ApiTrackingClaimRoute
   '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
   '/angeles/app/': typeof AngelesAppIndexRoute
@@ -217,6 +226,7 @@ export interface FileRouteTypes {
     | '/api/app/signs'
     | '/api/checkout/prepare'
     | '/api/public/whop-webhook'
+    | '/api/tracking/claim'
     | '/api/tracking/event'
     | '/app/print/$token'
     | '/angeles/app/'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/api/app/signs'
     | '/api/checkout/prepare'
     | '/api/public/whop-webhook'
+    | '/api/tracking/claim'
     | '/api/tracking/event'
     | '/app/print/$token'
     | '/angeles/app'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
     | '/api/app/signs'
     | '/api/checkout/prepare'
     | '/api/public/whop-webhook'
+    | '/api/tracking/claim'
     | '/api/tracking/event'
     | '/app/print/$token'
     | '/angeles/app/'
@@ -282,6 +294,7 @@ export interface RootRouteChildren {
   ApiAppSignsRoute: typeof ApiAppSignsRoute
   ApiCheckoutPrepareRoute: typeof ApiCheckoutPrepareRoute
   ApiPublicWhopWebhookRoute: typeof ApiPublicWhopWebhookRoute
+  ApiTrackingClaimRoute: typeof ApiTrackingClaimRoute
   ApiTrackingEventRoute: typeof ApiTrackingEventRoute
   AppPrintTokenRoute: typeof AppPrintTokenRoute
 }
@@ -407,6 +420,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhopWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/tracking/claim': {
+      id: '/api/tracking/claim'
+      path: '/api/tracking/claim'
+      fullPath: '/api/tracking/claim'
+      preLoaderRoute: typeof ApiTrackingClaimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/tracking/event': {
       id: '/api/tracking/event'
       path: '/api/tracking/event'
@@ -463,6 +483,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAppSignsRoute: ApiAppSignsRoute,
   ApiCheckoutPrepareRoute: ApiCheckoutPrepareRoute,
   ApiPublicWhopWebhookRoute: ApiPublicWhopWebhookRoute,
+  ApiTrackingClaimRoute: ApiTrackingClaimRoute,
   ApiTrackingEventRoute: ApiTrackingEventRoute,
   AppPrintTokenRoute: AppPrintTokenRoute,
 }

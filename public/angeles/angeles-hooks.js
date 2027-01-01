@@ -21,6 +21,8 @@
     try {
       var u = new URL(url, w.location.href);
       if (u.origin === w.location.origin) return false;
+      // The owner's own UTM script is allowed; every other UTMify resource (the cloned funnel's old pixel) stays blocked.
+      if (u.hostname === "cdn.utmify.com.br" && u.pathname === "/scripts/utms/latest.js") return false;
       return /(^|\.)(googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|utmify\.com\.br|cloudflareinsights\.com|ipify\.org|sentry\.io|vturb\.com|converteai\.net|b-cdn\.net|mahilaluz\.workers\.dev|brevo\.com|posthog\.com)$/i.test(
         u.hostname,
       );
