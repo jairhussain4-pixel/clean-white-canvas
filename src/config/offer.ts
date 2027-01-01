@@ -78,6 +78,34 @@ export function isPlanConfigured(tier: TierId): boolean {
   return planIdForTier(tier).length > 0;
 }
 
+/** One-time Angeles plans. Placeholders until the owner sends the real Whop plan IDs. Empty values never match. */
+export const ANGELES_PLAN_IDS = {
+  front: "",
+  back_redirect: "",
+} as const;
+
+/** One-time USD prices: front offer 29, back-redirect offer 19. */
+export const ANGELES_PRICES = {
+  front: 29,
+  back_redirect: 19,
+} as const;
+
+export function tierFromAngelesPlanId(planId: string | null | undefined): TierId | null {
+  if (!planId) {
+    return null;
+  }
+  const needle = planId.trim();
+  if (!needle) {
+    return null;
+  }
+  for (const id of Object.values(ANGELES_PLAN_IDS)) {
+    if (id.trim() && id.trim() === needle) {
+      return 27;
+    }
+  }
+  return null;
+}
+
 export function tierFromPlanId(planId: string | null | undefined): TierId | null {
   if (!planId) {
     return null;

@@ -3,9 +3,11 @@ import {
   highestTier,
   TIER_AMOUNT,
   TIER_ORDER,
+  tierFromAngelesPlanId,
   tierFromPlanId,
   type TierId,
 } from "@/config/offer";
+import { isAngelesFunnelMetadata } from "@/config/angeles-offer";
 
 export interface WhopLookupResult {
   paidTier: TierId | null;
@@ -122,6 +124,8 @@ export async function lookupPaidTier(email: string): Promise<WhopLookupResult> {
       const planId = planIdFromUnknown(payment);
       const matched =
         tierFromPlanId(planId) ??
+        tierFromAngelesPlanId(planId) ??
+        (isAngelesFunnelMetadata(asRecord(asRecord(payment)?.["metadata"])) ? 27 : null) ??
         (planIds.size === 0 ? tierFromAmount(amountFromUnknown(payment)) : null);
       if (matched) {
         tiers.push(matched);
@@ -145,7 +149,10 @@ export async function lookupPaidTier(email: string): Promise<WhopLookupResult> {
           continue;
         }
         const planId = planIdFromUnknown(membership);
-        const matched = tierFromPlanId(planId);
+        const matched =
+          tierFromPlanId(planId) ??
+          tierFromAngelesPlanId(planId) ??
+          (isAngelesFunnelMetadata(asRecord(asRecord(membership)?.["metadata"])) ? 27 : null);
         if (matched) {
           tiers.push(matched);
           meta = { ...meta, ...metadataFromUnknown(membership) };

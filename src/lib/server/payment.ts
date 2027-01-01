@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { tierFromPlanId, type TierId } from "@/config/offer";
+import { tierFromAngelesPlanId, tierFromPlanId, type TierId } from "@/config/offer";
+import { isAngelesFunnelMetadata } from "@/config/angeles-offer";
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" ? (value as Record<string, unknown>) : null;
@@ -14,6 +15,7 @@ export interface ParsedPayment {
   email: string;
   planId: string | null;
   tier: TierId | null;
+  funnel: "guardian-angel" | "angeles";
   paid: boolean;
   firstName?: string;
   sign?: string;
@@ -60,7 +62,10 @@ export function parsePaymentEvent(payload: unknown): ParsedPayment | null {
   const paid = (type === "payment.succeeded" || type === "payment_succeeded") &&
     (!status || status === "paid" || status === "succeeded");
   // Prices may include conversion, taxes or discounts; only the plan determines access.
-  const tier = tierFromPlanId(plan);
+  const gaTier = tierFromPlanId(plan);
+  const angelesTier = gaTier ? null : tierFromAngelesPlanId(plan);
+  const funnelAngeles = !gaTier && (Boolean(angelesTier) || isAngelesFunnelMetadata(metadata));
+  const tier = gaTier ?? angelesTier ?? (funnelAngeles ? 27 : null);
   const firstName = readString(metadata["first_name"]) || readString(metadata["firstName"]);
   const sign = readString(metadata["sign"]);
   const birthDate = readString(metadata["birth_date"]) || readString(metadata["birthDate"]);
@@ -79,6 +84,7 @@ export function parsePaymentEvent(payload: unknown): ParsedPayment | null {
     email: email.toLowerCase(),
     planId: plan ?? null,
     tier,
+    funnel: funnelAngeles ? "angeles" : "guardian-angel",
     paid,
     ...(firstName ? { firstName } : {}),
     ...(sign ? { sign } : {}),
