@@ -34,10 +34,14 @@ function signsKey(email: string): string {
 }
 
 async function loadSession(): Promise<BuyerRecord | null> {
-  const response = await fetch("/api/app/session", { credentials: "include" });
-  if (!response.ok) return null;
-  const data = (await response.json()) as { buyer?: BuyerRecord };
-  return data.buyer ?? null;
+  try {
+    const response = await fetch("/api/app/session", { credentials: "include" });
+    if (!response.ok) return null;
+    const data = (await response.json()) as { buyer?: BuyerRecord };
+    return data.buyer ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export function AngelesMemberApp() {
