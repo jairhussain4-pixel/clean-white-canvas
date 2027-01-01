@@ -36,6 +36,12 @@
     assign("utm_campaign", params.get("utm_campaign") || stored.utm_campaign);
     assign("utm_term", params.get("utm_term") || stored.utm_term);
     assign("utm_content", params.get("utm_content") || stored.utm_content);
+    assign("utm_id", params.get("utm_id") || stored.utm_id);
+    assign("fbclid", params.get("fbclid") || stored.fbclid);
+    assign(
+      "event_source_url",
+      params.toString() || !stored.event_source_url ? w.location.href : stored.event_source_url,
+    );
     var fbp =
       readCookie("_fbp") ||
       stored.fbp ||

@@ -3,11 +3,11 @@ import { sendMetaEvent } from "@/lib/server/meta.server";
 
 export async function sendPurchaseCapi(input: {
   paymentId: string; email: string; amountCents: number; currency: string; paidAt: string;
-  fbp?: string; fbc?: string; ip?: string; userAgent?: string; sourceUrl?: string;
+  fbp?: string; fbc?: string; ip?: string; userAgent?: string; sourceUrl?: string; eventId?: string;
 }): Promise<boolean> {
   return sendMetaEvent({
     event_name: "Purchase", event_time: Math.floor(new Date(input.paidAt).getTime() / 1000),
-    event_id: input.paymentId, action_source: "website",
+    event_id: input.eventId ?? input.paymentId, action_source: "website",
     ...(input.sourceUrl ? { event_source_url: input.sourceUrl } : {}),
     user_data: {
       em: [await sha256Hex(input.email.trim().toLowerCase())],
