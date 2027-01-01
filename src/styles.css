@@ -849,6 +849,19 @@
   color: #556078;
 }
 
+.print-page-count,
+.print-folio {
+  color: #556078;
+  font-size: 12px;
+}
+
+.print-sheet {
+  break-after: page;
+  page-break-after: always;
+  min-height: 240mm;
+  padding: 12px 0 24px;
+}
+
 @media print {
   .print-toolbar {
     display: none;

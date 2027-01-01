@@ -91,64 +91,42 @@ export function angelesAsk(reading: PersonalReading, question: string, isoDate: 
 }
 
 export const ANGELES_GUIDES: Record<string, { title: string; sections: Array<{ heading: string; body: string }> }> = {
-  "ritual-sintonizacion": {
-    title: "Ritual de Sintonización Angélica (24h)",
+  "ritual-activacion": {
+    title: "Ritual de Activación del Decodificador Divino",
     sections: [
       {
-        heading: "Propósito",
-        body: "Este ritual es una práctica de 24 horas de atención, oración y silencio. No es un tratamiento médico, no promete sanar el cuerpo y no garantiza resultados materiales.",
+        heading: "Para qué es este ritual",
+        body: "Es una práctica guiada de calibración vibracional y de reactivación de tu resonancia directa. Calibrar, aquí, significa aquietar la atención. Reactivar significa volver a escuchar con intención. No es un tratamiento médico y no promete resultados materiales.",
       },
       {
-        heading: "Mañana",
-        body: "Al despertar, siéntate un minuto, di el nombre de tu ángel y lee en voz baja el ritual secreto. Elige una intención de paz para el día.",
+        heading: "Preparación",
+        body: "Siéntate con la espalda cómoda. Baja la luz si puedes. Di tu nombre una vez, despacio. Luego di el nombre de tu ángel. Deja el teléfono fuera de la mano.",
       },
       {
-        heading: "Mediodía",
-        body: "Haz una pausa de tres respiraciones. Pregunta: ¿qué ruido puedo soltar ahora? Anota una señal o un pensamiento amable si aparece.",
+        heading: "Calibración",
+        body: "Respira cuatro tiempos al entrar y seis al salir, durante dos minutos. Si la mente se va, vuelve al aire sin corregirte con dureza. Esta es la calibración: menos ruido, más escucha.",
       },
       {
-        heading: "Noche",
-        body: "Antes de dormir, agradece una cosa concreta del día y pide protección para el descanso. Deja el teléfono fuera de la cama si puedes.",
-      },
-    ],
-  },
-  "lecciones-luz": {
-    title: "Las 3 Lecciones de Luz",
-    sections: [
-      {
-        heading: "1. Escuchar",
-        body: "La primera lección es hacer silencio. Tu ángel no compite con el ruido. Un minuto de quietud ya es una forma de sintonía.",
+        heading: "Reactivación",
+        body: "Di: suelto el ruido y vuelvo a mi resonancia directa. Luego permanece un minuto en silencio. Si aparece una imagen o una palabra amable, anótala. No la conviertas en una orden.",
       },
       {
-        heading: "2. Proteger la paz",
-        body: "La segunda lección es cuidar lo que entra en tu atención. La protección empieza por elegir palabras, descanso y compañía que no te dispersen.",
-      },
-      {
-        heading: "3. Agradecer",
-        body: "La tercera lección es nombrar lo que ya está dado. La gratitud no niega las dificultades; ordena el corazón para ver con más claridad.",
-      },
-    ],
-  },
-  "codigo-abundancia": {
-    title: "El Código de la Abundancia",
-    sections: [
-      {
-        heading: "Qué es este código",
-        body: "Aquí abundancia significa gratitud, orden interior y cuidado de lo que ya tienes. Este texto no promete dinero, ingresos, deudas resueltas ni ningún resultado financiero.",
-      },
-      {
-        heading: "Práctica",
-        body: "Cada mañana, nombra tres cosas suficientes: un techo, un vínculo, una capacidad. Luego haz una acción pequeña y ordenada, como responder un mensaje pendiente o preparar un espacio de oración.",
+        heading: "Audio",
+        body: "Pulsa reproducir en el audio de esta página y no hagas otra cosa mientras suena. El audio hablado sigue en inglés hasta que exista la grabación en español. El texto de arriba es la guía en español.",
       },
       {
         heading: "Cierre",
-        body: "Di: recibo con gratitud lo que ya está en mis manos, y pido sabiduría para cuidarlo. La paz no depende de una cifra.",
+        body: "Agradece, bebe agua y vuelve al día con un solo paso concreto. Puedes repetir el ritual cuando lo necesites.",
       },
     ],
   },
-  "codice-oraciones": {
-    title: "El Códice de las Oraciones Inquebrantables",
+  "codigo-oraciones": {
+    title: "Código de las Oraciones Inquebrantables",
     sections: [
+      {
+        heading: "Cómo usar este código",
+        body: "Elige una oración y dila despacio. La constancia importa más que la emoción del momento. Estas oraciones piden paz, claridad y amparo. No prometen sanar ni resolver dinero.",
+      },
       {
         heading: "Oración de la mañana",
         body: "Ángel de la guarda, acompaña mis pasos de hoy. Dame claridad para elegir con paz y valor para hacer lo que es justo.",
@@ -165,33 +143,58 @@ export const ANGELES_GUIDES: Record<string, { title: string; sections: Array<{ h
         heading: "Oración en la dificultad",
         body: "Cuando no vea el camino, recuérdame que no camino solo. Dame paciencia y una señal quieta de esperanza.",
       },
-    ],
-  },
-  "angelologia-practica": {
-    title: "Guía Completa de Angelología Práctica",
-    sections: [
       {
-        heading: "Los coros",
-        body: "La tradición presenta nueve coros: serafines, querubines, tronos, dominaciones, potestades, virtudes, principados, arcángeles y ángeles. Tu ángel de la guarda pertenece a uno de ellos según el calendario de los 72 nombres.",
+        heading: "Oración de gratitud",
+        body: "Gracias por lo que ya sostiene mi vida. Enséñame a cuidar lo recibido y a no despreciar lo pequeño.",
       },
       {
-        heading: "Cómo practicar",
-        body: "Aprende el nombre de tu ángel, su virtud y una oración breve. Repítela al empezar y al cerrar el día. Observa coincidencias como invitaciones a reflexionar, no como órdenes.",
+        heading: "Oración de perdón",
+        body: "Donde haya dureza, dame un corazón más limpio. Ayúdame a pedir perdón y a soltar lo que ya no puedo cambiar.",
+      },
+      {
+        heading: "Oración de claridad",
+        body: "Ordena mis pensamientos. Que yo pueda ver el siguiente paso amable y dejar el resto en oración.",
+      },
+    ],
+  },
+  "guia-angelologia": {
+    title: "Guía Completa de Angelología",
+    sections: [
+      {
+        heading: "Qué estudia esta guía",
+        body: "La angelología, en esta app, es el estudio simbólico de los ángeles como compañía espiritual. No es una ciencia médica ni una promesa de intervención material.",
+      },
+      {
+        heading: "Los nueve coros",
+        body: "La tradición presenta serafines, querubines, tronos, dominaciones, potestades, virtudes, principados, arcángeles y ángeles. Tu ángel de la guarda pertenece a uno de ellos según el calendario de los 72 nombres.",
+      },
+      {
+        heading: "Los 72 nombres",
+        body: "Cada nombre se asocia a un tramo del año y a una virtud. El mapa identifica el tuyo con la fecha de nacimiento cuando esa fecha está disponible.",
+      },
+      {
+        heading: "Virtud y práctica",
+        body: "Aprende el nombre, la virtud y una oración breve. Repítela al empezar y al cerrar el día. La virtud se practica en una acción pequeña, no solo se recita.",
+      },
+      {
+        heading: "Señales",
+        body: "Una coincidencia puede invitarte a reflexionar. No la trates como una orden ni como una predicción.",
       },
       {
         heading: "Límite",
-        body: "Esta guía es espiritual y simbólica. No sustituye acompañamiento profesional ni promete milagros materiales.",
+        body: "Esta guía es espiritual y simbólica. No sustituye acompañamiento profesional ni promete milagros.",
       },
     ],
   },
-  "traductor-numeros": {
-    title: "El Traductor de Números Divinos",
+  "guia-numeros": {
+    title: "Guía Completa de Números Divinos",
     sections: [
       {
         heading: "Cómo usar esta guía",
         body: "Si ves un número repetido, detente y pregunta qué necesita tu atención. El número no predice el futuro ni garantiza un resultado.",
       },
       { heading: "11:11", body: "Invitación a alinear pensamiento y oración. Haz una pausa y nombra una intención limpia." },
+      { heading: "12:12", body: "Invitación a ordenar el día y a bajar la prisa." },
       { heading: "222", body: "Invitación a la paciencia y a cuidar un vínculo con más escucha." },
       { heading: "333", body: "Invitación a pedir guía y a hablar con más verdad y amabilidad." },
       { heading: "444", body: "Invitación a volver a lo básico: descanso, orden y un paso fiel." },
@@ -199,26 +202,68 @@ export const ANGELES_GUIDES: Record<string, { title: string; sections: Array<{ h
       { heading: "777", body: "Invitación a agradecer y a estudiar con más profundidad lo que ya sabes." },
       { heading: "888", body: "Invitación a cuidar tus recursos con sabiduría, sin ansiedad ni promesas de ganancia." },
       { heading: "999", body: "Invitación a cerrar un ciclo con perdón y a preparar un comienzo más claro." },
+      { heading: "000", body: "Invitación a volver al silencio antes de decidir." },
+      {
+        heading: "Acontecimientos",
+        body: "Un sueño, un retraso o un nombre repetido también pueden leerse así: anota el hecho, nombra la emoción y elige una oración. No busques en ello una garantía.",
+      },
     ],
   },
-  "tarot-angeles": {
-    title: "Guía del Tarot de los Ángeles",
+  "guia-tarot": {
+    title: "Guía Completa del Tarot de los Ángeles",
     sections: [
       {
         heading: "Para qué sirve",
         body: "Esta guía usa símbolos angelicales como espejo de reflexión ante una decisión. No predice el futuro, no diagnostica y no sustituye consejo profesional.",
       },
       {
+        heading: "Preparar la pregunta",
+        body: "Escribe una pregunta concreta y amable. Evita preguntas que pidan una sentencia sobre salud, dinero o el destino de otra persona.",
+      },
+      {
         heading: "Tirada de tres luces",
-        body: "Escribe tu pregunta. Luego contempla tres palabras: lo que ya sabes, lo que necesitas soltar y el siguiente paso amable. Deja que el nombre de tu ángel acompañe cada palabra.",
+        body: "Contempla tres palabras: lo que ya sabes, lo que necesitas soltar y el siguiente paso amable. Deja que el nombre de tu ángel acompañe cada palabra.",
       },
       {
         heading: "Cartas de virtud",
         body: "Elige en silencio una virtud: claridad, paciencia, valor, gratitud o protección. Pregunta cómo se vería esa virtud en la decisión de hoy.",
       },
       {
+        heading: "Tirada del día",
+        body: "Por la mañana, elige una virtud. Por la noche, escribe si la practicaste en un gesto pequeño. Eso basta.",
+      },
+      {
         heading: "Cierre",
         body: "Agradece, anota una acción pequeña y deja la pregunta en oración. Si la decisión afecta salud, dinero o asuntos legales, busca también consejo cualificado.",
+      },
+    ],
+  },
+  "ritual-matutino": {
+    title: "Ritual Matutino de Sincronía",
+    sections: [
+      {
+        heading: "Duración",
+        body: "Cinco minutos. Hazlo antes de mirar mensajes si puedes. La sincronía aquí significa empezar el día alineado con una intención de paz.",
+      },
+      {
+        heading: "1. Silencio",
+        body: "Siéntate y respira tres veces. No pidas nada todavía.",
+      },
+      {
+        heading: "2. Nombre",
+        body: "Di el nombre de tu ángel y tu propio nombre con suavidad.",
+      },
+      {
+        heading: "3. Gratitud",
+        body: "Nombra una cosa concreta que ya está dada.",
+      },
+      {
+        heading: "4. Intención",
+        body: "Elige una virtud para el día: claridad, paciencia, valor, gratitud o protección.",
+      },
+      {
+        heading: "5. Cierre",
+        body: "Di: que este día encuentre mi atención disponible. Luego empieza la primera tarea.",
       },
     ],
   },

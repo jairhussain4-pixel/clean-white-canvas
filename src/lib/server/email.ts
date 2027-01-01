@@ -32,9 +32,7 @@ function escapeHtml(value: string): string {
 export function buildAngelesDeliveryHtml(buyer: BuyerRecord, origin: string): string {
   const items = angelesDeliverablesForAccess(buyer.paidTier !== null)
     .map((item) => {
-      const href = item.personalized || item.kind !== "audio"
-        ? `${origin}${angelesPrintPath(buyer.printToken, item.slug)}`
-        : `${origin}${item.fileUrl}`;
+      const href = `${origin}${angelesPrintPath(buyer.printToken, item.slug)}`;
       return `<li><a href="${escapeHtml(href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.description)}</li>`;
     })
     .join("");
@@ -55,9 +53,7 @@ export function buildAngelesDeliveryHtml(buyer: BuyerRecord, origin: string): st
 
 export function buildAngelesDeliveryText(buyer: BuyerRecord, origin: string): string {
   const items = angelesDeliverablesForAccess(buyer.paidTier !== null).map((item) => {
-    const href = item.personalized || item.kind !== "audio"
-      ? `${origin}${angelesPrintPath(buyer.printToken, item.slug)}`
-      : `${origin}${item.fileUrl}`;
+    const href = `${origin}${angelesPrintPath(buyer.printToken, item.slug)}`;
     return `${item.title} — ${item.description}\n${href}`;
   }).join("\n\n");
   return [
