@@ -1,0 +1,235 @@
+/* Self-contained HTML5 VSL player. Replaces the cloned VTurb smartplayer. */
+(function (w, d) {
+  "use strict";
+  var BASE = w.ANGELES_BASE_PATH || "/angeles";
+  var script = d.currentScript;
+  var playerId = "";
+  try {
+    playerId = new URL(script && script.src ? script.src : "", w.location.href).searchParams.get("id") || "";
+  } catch (e) {}
+  if (!playerId) return;
+
+  var STYLE_ID = "angeles-player-style";
+  if (!d.getElementById(STYLE_ID)) {
+    var style = d.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent =
+      ".angeles-player{position:relative;width:100%;max-width:400px;margin:0 auto;background:#000;overflow:hidden}" +
+      ".angeles-player video{display:block;width:100%;height:auto;background:#000}" +
+      ".angeles-unmute,.angeles-resume{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.45);color:#fff;text-align:center;padding:24px;cursor:pointer;z-index:3}" +
+      ".angeles-unmute strong,.angeles-resume strong{font:700 22px/1.3 Sora,Inter,sans-serif}" +
+      ".angeles-unmute span,.angeles-resume button{font:600 16px/1.3 Sora,Inter,sans-serif}" +
+      ".angeles-resume button{border:0;border-radius:999px;padding:10px 18px;background:#deb12c;color:#111;cursor:pointer}" +
+      ".angeles-fakebar{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.18);z-index:2}" +
+      ".angeles-fakebar>i{display:block;height:100%;width:0;background:#deb12c}" +
+      ".angeles-cta{display:none;flex-direction:column;gap:12px;align-items:center;margin:18px auto 8px;max-width:400px}" +
+      ".angeles-cta.is-visible{display:flex}" +
+      ".angeles-cta a{display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:16px 28px;border-radius:38px;background:#22c830;color:#fff;font:600 22px/1.2 Inter,Sora,sans-serif;text-decoration:none;animation:angeles-pulse 1.2s infinite}" +
+      "@keyframes angeles-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}";
+    d.head.appendChild(style);
+  }
+
+  function videoUrl(file) {
+    if (typeof w.angelesVideoUrl === "function") return w.angelesVideoUrl(file);
+    return "https://VIDEO_BASE_PLACEHOLDER/" + file;
+  }
+
+  function storageKey(id) {
+    return "angeles_resume_" + id;
+  }
+
+  function showEmailWall() {
+    var modal = d.getElementById("email-optin-modal");
+    if (!modal) return;
+    modal.classList.remove("parte2-hidden");
+    modal.style.display = "flex";
+  }
+
+  function emitEnded() {
+    d.dispatchEvent(new Event("smartplayer:ended"));
+    try {
+      w.postMessage(JSON.stringify({ type: "vturb:video-ended", event: "ended" }), "*");
+    } catch (e) {}
+    w.smartplayer = w.smartplayer || {};
+    if (typeof w.smartplayer._ended === "function") w.smartplayer._ended();
+    w.smartplayer.on = function (name, cb) {
+      if (name === "ended") w.smartplayer._ended = cb;
+    };
+  }
+
+  function mount(config) {
+    var host = d.getElementById("vid-" + config.id);
+    if (!host) return;
+    host.innerHTML = "";
+    host.style.cssText = "display:block;margin:0 auto;width:100%;max-width:400px;";
+
+    var wrap = d.createElement("div");
+    wrap.className = "angeles-player";
+    var video = d.createElement("video");
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "auto";
+    video.muted = true;
+    video.autoplay = true;
+    video.controls = false;
+    video.poster = config.poster;
+    video.src = videoUrl(config.file);
+    video.setAttribute("controlslist", "nodownload nofullscreen noremoteplayback");
+
+    var bar = d.createElement("div");
+    bar.className = "angeles-fakebar";
+    var barFill = d.createElement("i");
+    barFill.style.background = config.fakeBarColor || "#deb12c";
+    bar.appendChild(barFill);
+
+    var unmute = d.createElement("div");
+    unmute.className = "angeles-unmute";
+    unmute.innerHTML = "<strong>Tu vídeo ya ha comenzado.</strong><span>Haz clic para escuchar</span>";
+
+    var resume = d.createElement("div");
+    resume.className = "angeles-resume";
+    resume.style.display = "none";
+    resume.innerHTML =
+      "<strong>" +
+      (config.resumeTitle || "¿Ya has empezado a ver este vídeo?") +
+      "</strong><button type='button' data-resume='continue'>" +
+      (config.resumePlay || "¿Seguir mirando?") +
+      "</button><button type='button' data-resume='restart'>" +
+      (config.resumeReplay || "¿Ver desde el principio?") +
+      "</button>";
+
+    wrap.appendChild(video);
+    wrap.appendChild(bar);
+    wrap.appendChild(unmute);
+    wrap.appendChild(resume);
+    host.appendChild(wrap);
+
+    var cta = null;
+    if (config.kind === "vsl2") {
+      cta = d.createElement("div");
+      cta.className = "angeles-cta";
+      cta.id = "angeles-cta-" + config.id;
+      for (var i = 0; i < (config.ctaCount || 3); i++) {
+        var a = d.createElement("a");
+        a.href = typeof w.angelesCheckoutUrl === "function" ? w.angelesCheckoutUrl("vsl2") : "#";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Comprar ahora";
+        a.setAttribute("data-angeles-checkout", "vsl2");
+        cta.appendChild(a);
+      }
+      host.parentNode && host.parentNode.appendChild(cta);
+    }
+
+    var maxTime = 0;
+    var pitched = false;
+    var unmuted = false;
+    var saved = 0;
+    try {
+      saved = Number(w.localStorage.getItem(storageKey(config.id)) || 0) || 0;
+    } catch (e) {}
+
+    function revealPitch() {
+      if (pitched) return;
+      pitched = true;
+      if (config.kind === "vsl1") showEmailWall();
+      if (cta) cta.classList.add("is-visible");
+    }
+
+    function playMuted() {
+      video.muted = true;
+      var play = video.play();
+      if (play && play.catch) play.catch(function () {});
+    }
+
+    unmute.addEventListener("click", function () {
+      unmuted = true;
+      unmute.style.display = "none";
+      video.currentTime = 0;
+      video.muted = false;
+      var play = video.play();
+      if (play && play.catch) play.catch(function () {});
+    });
+
+    resume.addEventListener("click", function (event) {
+      var btn = event.target.closest("button");
+      if (!btn) return;
+      resume.style.display = "none";
+      if (btn.getAttribute("data-resume") === "continue") video.currentTime = saved;
+      else video.currentTime = 0;
+      playMuted();
+    });
+
+    video.addEventListener("timeupdate", function () {
+      if (video.currentTime > maxTime) maxTime = video.currentTime;
+      var duration = video.duration && isFinite(video.duration) ? video.duration : Math.max(config.pitchTime * 2, 1);
+      var ratio = Math.min(video.currentTime / duration, 1);
+      barFill.style.width = (100 * Math.pow(ratio, 0.55)).toFixed(1) + "%";
+      if (video.currentTime >= config.pitchTime) revealPitch();
+      try {
+        w.localStorage.setItem(storageKey(config.id), String(video.currentTime));
+      } catch (e) {}
+    });
+    video.addEventListener("seeking", function () {
+      if (video.currentTime > maxTime + 0.4) video.currentTime = maxTime;
+    });
+    video.addEventListener("ended", function () {
+      revealPitch();
+      emitEnded();
+    });
+    video.addEventListener("error", function () {
+      // Videos are hosted separately. If the file is missing, keep the funnel reachable.
+      revealPitch();
+      if (config.kind === "vsl1") emitEnded();
+    });
+    video.addEventListener("contextmenu", function (event) {
+      event.preventDefault();
+    });
+
+    var debugPitch = false;
+    try {
+      debugPitch =
+        /^(localhost|127\.0\.0\.1)$/.test(w.location.hostname) &&
+        new URLSearchParams(w.location.search).get("angeles_debug") === "pitch";
+    } catch (e) {}
+
+    if (debugPitch) {
+      revealPitch();
+    } else if (saved > 5) {
+      resume.style.display = "flex";
+      unmute.style.display = "none";
+    } else {
+      playMuted();
+    }
+
+    if (config.kind === "vsl1" && w.AngelesTrack) w.AngelesTrack.viewContent();
+
+    w.smartplayer = {
+      on: function (name, cb) {
+        if (name === "ended") w.smartplayer._ended = cb;
+      },
+    };
+  }
+
+  fetch(BASE + "/players.json")
+    .then(function (r) {
+      return r.json();
+    })
+    .then(function (players) {
+      var config = players[playerId];
+      if (!config) return;
+      if (d.getElementById("vid-" + playerId)) mount(config);
+      else {
+        var tries = 0;
+        var timer = w.setInterval(function () {
+          tries += 1;
+          if (d.getElementById("vid-" + playerId) || tries > 40) {
+            w.clearInterval(timer);
+            if (players[playerId]) mount(players[playerId]);
+          }
+        }, 50);
+      }
+    })
+    .catch(function () {});
+})(window, document);
