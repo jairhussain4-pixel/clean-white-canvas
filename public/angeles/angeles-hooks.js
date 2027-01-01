@@ -76,11 +76,26 @@
     };
   }
 
+  function checkoutKind(href) {
+    var value = String(href || "");
+    if (value.indexOf("ch_HKtKMHKYvXvture") >= 0 || value.indexOf("hotmart") >= 0) return "brd";
+    if (
+      value.indexOf("ch_oFiymEWTConf67z") >= 0 ||
+      value.indexOf("cakto") >= 0 ||
+      value.indexOf("whop.com/checkout") >= 0
+    ) {
+      return w.location.pathname.indexOf("/brd") >= 0 ? "brd" : "vsl2";
+    }
+    return "";
+  }
+
   function patchBrdCheckout() {
-    var anchors = d.querySelectorAll("a[href*='pay.hotmart.com'], a[href*='pay.cakto.com.br']");
+    var anchors = d.querySelectorAll("a[href]");
     anchors.forEach(function (a) {
-      var kind = a.href.indexOf("hotmart") >= 0 ? "brd" : "vsl2";
+      var kind = checkoutKind(a.href);
+      if (!kind || typeof w.angelesCheckoutUrl !== "function") return;
       a.href = w.angelesCheckoutUrl(kind);
+      a.setAttribute("data-angeles-checkout", kind);
     });
   }
 
@@ -89,10 +104,12 @@
     function (event) {
       var a = event.target && event.target.closest ? event.target.closest("a") : null;
       if (!a || !a.href) return;
-      if (a.href.indexOf("pay.hotmart.com") >= 0 || a.href.indexOf("pay.cakto.com.br") >= 0) {
-        var kind = a.href.indexOf("hotmart") >= 0 ? "brd" : "vsl2";
-        a.href = w.angelesCheckoutUrl(kind);
-        if (w.AngelesTrack) w.AngelesTrack.initiateCheckout(kind === "brd" ? 19 : 29);
+      var kind = a.getAttribute("data-angeles-checkout") || checkoutKind(a.href);
+      if (!kind) return;
+      if (typeof w.angelesCheckoutUrl === "function") a.href = w.angelesCheckoutUrl(kind);
+      if (w.AngelesTrack) {
+        var price = (w.ANGELES_PRICES && w.ANGELES_PRICES[kind]) || (kind === "brd" ? 19 : 27);
+        w.AngelesTrack.initiateCheckout(price);
       }
     },
     true,

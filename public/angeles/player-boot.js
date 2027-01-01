@@ -116,9 +116,7 @@
         a.target = "_blank";
         a.rel = "noopener";
         a.textContent = "Comprar ahora";
-        a.addEventListener("click", function () {
-          if (w.AngelesTrack) w.AngelesTrack.initiateCheckout(29);
-        });
+        a.setAttribute("data-angeles-checkout", "vsl2");
         cta.appendChild(a);
       }
       host.parentNode && host.parentNode.appendChild(cta);
@@ -189,7 +187,16 @@
       event.preventDefault();
     });
 
-    if (saved > 5) {
+    var debugPitch = false;
+    try {
+      debugPitch =
+        /^(localhost|127\.0\.0\.1)$/.test(w.location.hostname) &&
+        new URLSearchParams(w.location.search).get("angeles_debug") === "pitch";
+    } catch (e) {}
+
+    if (debugPitch) {
+      revealPitch();
+    } else if (saved > 5) {
       resume.style.display = "flex";
       unmute.style.display = "none";
     } else {

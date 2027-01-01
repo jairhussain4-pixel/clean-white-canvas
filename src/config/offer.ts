@@ -78,15 +78,25 @@ export function isPlanConfigured(tier: TierId): boolean {
   return planIdForTier(tier).length > 0;
 }
 
-/** One-time Angeles plans. Placeholders until the owner sends the real Whop plan IDs. Empty values never match. */
+/** One-time Angeles plans. Both grant the same /angeles/app access. */
 export const ANGELES_PLAN_IDS = {
-  front: "",
-  back_redirect: "",
+  front: "plan_N6RYcR6Aw7XQr",
+  back_redirect: "plan_hh0bFwdwEemZ6",
 } as const;
 
-/** One-time USD prices: front offer 29, back-redirect offer 19. */
+export const ANGELES_PRODUCT_IDS = {
+  front: "prod_Vn7Qa91ZRWHH1",
+  back_redirect: "prod_QbZt4DtCPieEl",
+} as const;
+
+export const ANGELES_CHECKOUT_IDS = {
+  front: "ch_oFiymEWTConf67z",
+  back_redirect: "ch_HKtKMHKYvXvture",
+} as const;
+
+/** One-time USD prices: front offer 27, back-redirect offer 19. */
 export const ANGELES_PRICES = {
-  front: 29,
+  front: 27,
   back_redirect: 19,
 } as const;
 
