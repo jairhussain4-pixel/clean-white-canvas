@@ -13,6 +13,8 @@ import {
   ZODIAC_RANGES,
   type QuizAnswers,
 } from "@/lib/angel-quiz-data";
+import { trackBrowserEvent } from "@/lib/browser-tracking";
+import { TIER_AMOUNT, type TierId } from "@/config/offer";
 import { captureTracking, saveQuizProfile } from "@/lib/tracking";
 
 type Screen = "quiz" | "loading" | "vsl1" | "vsl2";
@@ -181,6 +183,7 @@ export function GuardianAngelApp() {
       ...(birthDate ? { birthDate } : {}),
       email: trimmed,
     });
+    trackBrowserEvent("Lead", { email: trimmed, ...(updated.nome ? { firstName: updated.nome } : {}) });
     void fetch("/api/checkout/prepare", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -195,11 +198,12 @@ export function GuardianAngelApp() {
     setScreen("vsl2");
   };
 
-  const handleOfferClick = (url: string | null) => {
+  const handleOfferClick = (tier: TierId, url: string | null) => {
     if (!url) {
       setCheckoutNotice(true);
       return;
     }
+    trackBrowserEvent("InitiateCheckout", { value: TIER_AMOUNT[tier] });
     window.location.href = url;
   };
 
@@ -511,9 +515,9 @@ export function GuardianAngelApp() {
                       ? { birthDate: birthDateFromQuiz(answers) }
                       : {}),
                     ...(answers.email ? { email: answers.email } : {}),
-                    ...captureTracking(),
+
                   }}
-                  onCheckout={(_tier, url) => handleOfferClick(url)}
+                  onCheckout={(tier, url) => handleOfferClick(tier, url)}
                 />
                 <p className="angel-contador" style={{ marginTop: 12 }}>
                   {copy.oferta_pie}

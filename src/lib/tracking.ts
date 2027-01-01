@@ -21,24 +21,32 @@ export function captureTracking(): CheckoutMetadata {
   }
   const params = new URLSearchParams(window.location.search);
   const stored = readStoredTracking();
-  const next: CheckoutMetadata = { ...stored };
+  const next: CheckoutMetadata = { ...stored, tracking_session_id: stored.tracking_session_id ?? crypto.randomUUID() };
   const assign = (key: keyof CheckoutMetadata, value: string | null | undefined) => {
     if (value) {
       next[key] = value;
     }
   };
+  assign("src", params.get("src") ?? stored.src);
+  assign("sck", params.get("sck") ?? stored.sck);
   assign("utm_source", params.get("utm_source") ?? stored.utm_source);
   assign("utm_medium", params.get("utm_medium") ?? stored.utm_medium);
   assign("utm_campaign", params.get("utm_campaign") ?? stored.utm_campaign);
   assign("utm_term", params.get("utm_term") ?? stored.utm_term);
   assign("utm_content", params.get("utm_content") ?? stored.utm_content);
-  assign("fbp", readCookie("_fbp") ?? stored.fbp);
+  const fbp = readCookie("_fbp") ?? stored.fbp ?? `fb.1.${Date.now()}.${crypto.getRandomValues(new Uint32Array(1))[0]}`;
+  assign("fbp", fbp);
+  document.cookie = `_fbp=${encodeURIComponent(fbp)}; Path=/; Max-Age=7776000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
   // Meta expects _fbc in the form fb.1.<timestamp>.<fbclid> when the visitor arrives
   // with a fbclid but the cookie has not been written yet.
   const fbclid = params.get("fbclid");
-  const generatedFbc = fbclid ? `fb.1.${Date.now()}.${fbclid}` : undefined;
-  assign("fbc", readCookie("_fbc") ?? generatedFbc ?? stored.fbc);
-  window.localStorage.setItem(TRACKING_STORAGE_KEY, JSON.stringify(next));
+  const existingFbc = readCookie("_fbc") ?? stored.fbc;
+  const fbc = fbclid
+    ? (existingFbc?.endsWith(`.${fbclid}`) ? existingFbc : `fb.1.${Date.now()}.${fbclid}`)
+    : existingFbc;
+  assign("fbc", fbc);
+  if (fbc) document.cookie = `_fbc=${encodeURIComponent(fbc)}; Path=/; Max-Age=7776000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
+  try { window.localStorage.setItem(TRACKING_STORAGE_KEY, JSON.stringify(next)); } catch { /* Tracking must not block the funnel. */ }
   return next;
 }
 

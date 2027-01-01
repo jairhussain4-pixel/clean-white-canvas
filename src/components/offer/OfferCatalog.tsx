@@ -1,3 +1,4 @@
+import { captureTracking } from "@/lib/tracking";
 import {
   TIER_NAME,
   TIER_PRICE,
@@ -57,7 +58,6 @@ export function OfferCatalog({
       </p>
       {TIER_ORDER.map((tier) => {
         const configured = isPlanConfigured(tier);
-        const url = buildCheckoutUrl(tier, metadata);
         return (
           <article
             key={tier}
@@ -80,7 +80,7 @@ export function OfferCatalog({
               type="button"
               className="angel-cta"
               disabled={!configured}
-              onClick={() => onCheckout(tier, url)}
+              onClick={() => onCheckout(tier, buildCheckoutUrl(tier, { ...metadata, ...captureTracking() }))}
             >
               {configured ? `Get ${TIER_NAME[tier]}` : "Coming soon"}
             </button>
