@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import { angelesDeliverableBySlug } from "@/config/angeles-deliverables";
+import { ANGELES_AUDIO_TRACKS, angelesDeliverableBySlug } from "@/config/angeles-deliverables";
 import { ANGELES_DISCLAIMER } from "@/config/angeles-offer";
 import { ANGELES_GUIDES } from "@/lib/angeles/content";
+import { buildAngelesMapPages } from "@/lib/angeles/map-pages";
 import { ANGELES_TWENTY_WORDS, buildAngelesReading } from "@/lib/angeles/reading";
 import type { BuyerRecord } from "@/lib/buyer-types";
 
@@ -55,6 +56,7 @@ function AngelesPrintPage() {
     ...(buyer.birthDate ? { birthDate: buyer.birthDate } : {}),
   });
   const guide = ANGELES_GUIDES[slug];
+  const mapPages = slug === "mapa-angel" ? buildAngelesMapPages(reading) : [];
 
   return (
     <main className="print-page">
@@ -63,7 +65,81 @@ function AngelesPrintPage() {
           Descargar PDF
         </button>
       </div>
-      {guide ? (
+      {slug === "mapa-angel" ? (
+        <>
+          <p className="print-page-count">{mapPages.length} páginas</p>
+          {mapPages.map((entry, index) => (
+            <article key={`${entry.title}-${index}`} className="print-sheet">
+              <p className="offer-kicker">{entry.kicker}</p>
+              <h1>{entry.title}</h1>
+              {entry.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p className="print-folio">{index + 1}</p>
+            </article>
+          ))}
+        </>
+      ) : slug === "audios-frecuencia" ? (
+        <>
+          <h1>Audios Frecuenciales de Resonancia Divina</h1>
+          <p>Solo pulsa reproducir. Escucha en quietud. Estas frecuencias son tonos de acompañamiento, no un tratamiento.</p>
+          {ANGELES_AUDIO_TRACKS.map((track) => (
+            <section key={track.fileUrl}>
+              <h2>{track.title}</h2>
+              <audio controls src={track.fileUrl} preload="none" />
+            </section>
+          ))}
+        </>
+      ) : slug === "ritual-activacion" && guide ? (
+        <>
+          <h1>{guide.title}</h1>
+          <p>Preparado para {reading.firstName}</p>
+          {guide.sections.map((section) => (
+            <section key={section.heading}>
+              <h2>{section.heading}</h2>
+              <p>{section.body}</p>
+            </section>
+          ))}
+          <audio controls src="/deliverables/guided-angel-meditation.mp3" preload="none" />
+        </>
+      ) : slug === "ritual-matutino" && guide ? (
+        <>
+          <h1>{guide.title}</h1>
+          <p>Preparado para {reading.firstName}</p>
+          <p>{ANGELES_TWENTY_WORDS}</p>
+          {guide.sections.map((section) => (
+            <section key={section.heading}>
+              <h2>{section.heading}</h2>
+              <p>{section.body}</p>
+            </section>
+          ))}
+          <audio controls src="/deliverables/morning-blessing-ritual.mp3" preload="none" />
+        </>
+      ) : slug === "regalo-sorpresa" ? (
+        <>
+          <h1>Regalo Sorpresa de Aceleración Vibracional</h1>
+          <p>Carta para {reading.firstName}</p>
+          <p>
+            {reading.firstName}, no caminas sin compañía. {reading.angel.name}, del coro de {reading.angel.choir},
+            te recuerda la virtud de {reading.angel.virtue.toLowerCase()}.
+          </p>
+          <p>
+            Cuando el día se vuelva ruidoso, di tus palabras de paz y vuelve a una sola práctica breve.
+            Este regalo no promete acelerar resultados materiales.
+          </p>
+          <h2>Práctica de 7 días</h2>
+          <ol>
+            <li>Día 1: un minuto de silencio al despertar.</li>
+            <li>Día 2: di el nombre de tu ángel antes de la primera tarea.</li>
+            <li>Día 3: anota una señal sin convertirla en predicción.</li>
+            <li>Día 4: practica una virtud en una conversación.</li>
+            <li>Día 5: escucha una frecuencia sin hacer otra cosa.</li>
+            <li>Día 6: bendice a alguien con un gesto quieto.</li>
+            <li>Día 7: agradece y vuelve a empezar cuando lo necesites.</li>
+          </ol>
+          <p>{ANGELES_TWENTY_WORDS}</p>
+        </>
+      ) : guide ? (
         <>
           <h1>{guide.title}</h1>
           {guide.sections.map((section) => (
@@ -73,34 +149,8 @@ function AngelesPrintPage() {
             </section>
           ))}
         </>
-      ) : slug === "ritual-secreto" ? (
-        <>
-          <h1>El Ritual Secreto</h1>
-          <p>Preparado para {reading.firstName}</p>
-          <p>{ANGELES_TWENTY_WORDS}</p>
-          <p>Dilo despacio, una vez por la mañana y otra antes de descansar.</p>
-        </>
-      ) : slug === "senal-maestra" ? (
-        <>
-          <h1>Tu Señal Maestra</h1>
-          <p>Calculada para {reading.firstName}. Solo reflexión simbólica.</p>
-          <p className="sanctuary-numbers">{reading.luckyNumbers.numbers.join(" · ")}</p>
-          <p>{reading.luckyNumbers.note}</p>
-        </>
       ) : (
-        <>
-          <p className="offer-kicker">Mapa del Ángel de la Guarda</p>
-          <h1>Guía de tu nombre y de tu ángel</h1>
-          <p>Preparada para {reading.firstName}</p>
-          <h2>{reading.angel.name} · {reading.angel.choir}</h2>
-          <p>{reading.angel.description}</p>
-          <h3>Vibración del nombre {reading.expression}: {reading.expressionMeaning.title}</h3>
-          <p>{reading.expressionMeaning.meaning}</p>
-          <h3>Ritual secreto</h3>
-          <p>{ANGELES_TWENTY_WORDS}</p>
-          <h3>Señal maestra</h3>
-          <p>{reading.luckyNumbers.numbers.join(" · ")}</p>
-        </>
+        <p>Este material no está disponible.</p>
       )}
       <p className="print-disclaimer">{ANGELES_DISCLAIMER}</p>
     </main>

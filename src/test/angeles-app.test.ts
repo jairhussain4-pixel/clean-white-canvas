@@ -1,6 +1,9 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 
+import { ANGELES_DELIVERABLES, ANGELES_PROMISED_NAMES } from "@/config/angeles-deliverables";
 import { ANGELES_PLAN_IDS, tierFromAngelesPlanId, tierFromPlanId, PLAN_IDS } from "@/config/offer";
+import { buildAngelesMapPages } from "@/lib/angeles/map-pages";
+import { buildAngelesReading } from "@/lib/angeles/reading";
 import { parsePaymentEvent } from "@/lib/server/payment";
 import { sendDeliveryEmail } from "@/lib/server/email";
 import type { BuyerRecord } from "@/lib/buyer-types";
@@ -78,5 +81,21 @@ describe("angeles one-time plans", () => {
     expect(body.htmlContent).toContain("/angeles/app/enter");
     expect(body.htmlContent).not.toMatch(/mensual|suscrip|cada mes/i);
     expect(body.htmlContent).toContain("Mapa del Ángel de la Guarda");
+    for (const name of ANGELES_PROMISED_NAMES) {
+      expect(body.htmlContent).toContain(name);
+    }
+  });
+
+  it("delivers exactly the VSL 2 promised names", () => {
+    expect(ANGELES_DELIVERABLES.map((item) => item.title)).toEqual([...ANGELES_PROMISED_NAMES]);
+  });
+
+  it("builds a personalised map longer than 80 pages", () => {
+    const reading = buildAngelesReading({
+      firstName: "Elena",
+      sign: "Piscis",
+      birthDate: "1978-03-04",
+    });
+    expect(buildAngelesMapPages(reading).length).toBeGreaterThan(80);
   });
 });
