@@ -1,0 +1,267 @@
+{
+  "offer": "Guardian Angel Frequency Map",
+  "currency": "USD",
+  "billingType": "one_time",
+  "guaranteeDays": 30,
+  "disclaimer": "For spiritual, inspirational, and entertainment purposes only. No guaranteed financial, medical, or specific life outcomes.",
+  "tiers": [
+    {
+      "id": "starter",
+      "rank": 1,
+      "name": "Starter",
+      "displayName": "Guardian Angel Frequency Map — Starter",
+      "priceUsd": 27.9,
+      "anchorPriceUsd": 57,
+      "badge": null,
+      "guideEdition": "Core Edition — Personalized Vibrational Guide of Your Name (~18 pages)",
+      "includesLowerTiers": [],
+      "whop": {
+        "businessId": "biz_SJDYoxO5vbhris",
+        "productId": "prod_KYsA6bwJ9rJ29",
+        "planId": "plan_WFPkhGhEpMl34",
+        "note": "Created as hidden product; set redirect_purchase_url after Member App is published"
+      },
+      "zipFilename": "guardian-angel-tier1-starter-27-90.zip",
+      "items": [
+        {
+          "id": "frequency-map-core",
+          "title": "Your Guardian Angel Frequency Map — Vibrational Guide of Your Name",
+          "type": "pdf",
+          "personalized": true,
+          "source": "VSL Core Deliverable",
+          "description": "Personalized ~18-page PDF: your 72 Shem HaMephorash Guardian Angel, Pythagorean first-name numerology, step-by-step release of vibrational blocks, The 20-Word Sacred Alignment Script, zodiac & life-focus profile, 3 personal 2027 synchrony/activation dates, 7-day tuning practice, how to recognize angel signs, and a personal prayer with your name.",
+          "generatorFn": "generate_frequency_map(profile, tier='starter')"
+        },
+        {
+          "id": "gift-1-prosperity-blessing",
+          "title": "Gift 1: The Prosperity Blessing (Abundance & Gratitude Audio Prayer)",
+          "type": "pdf+audio",
+          "personalized": false,
+          "source": "VSL Gift 1 (honest prosperity & gratitude version of 'The Money Song')",
+          "description": "Gentle stereo harmonic audio prayer & companion PDF for releasing scarcity static and welcoming grateful abundance and open doors.",
+          "files": [
+            "static/pdfs/prosperity-blessing-guide.pdf",
+            "static/audio/prosperity-blessing.mp3"
+          ]
+        },
+        {
+          "id": "gift-2-daily-renewal",
+          "title": "Gift 2: Daily Renewal Prayer & Guided Breathing",
+          "type": "pdf+audio",
+          "personalized": false,
+          "source": "VSL Gift 2 (honest calm & breathing version of 'Body Stimulating Formula' — no health claims)",
+          "description": "Guided slow breathing and renewal prayer audio & companion PDF to release stress and restore emotional calm.",
+          "files": [
+            "static/pdfs/daily-renewal-prayer-breathing.pdf",
+            "static/audio/daily-renewal-prayer-breathing.mp3"
+          ]
+        },
+        {
+          "id": "gift-3-morning-blessing",
+          "title": "Gift 3: The Morning Blessing & Intention Ritual",
+          "type": "pdf+audio",
+          "personalized": false,
+          "source": "VSL Gift 3 (honest morning blessing version of 'The Millionaire's Morning Ritual')",
+          "description": "Structured 5-minute morning sequence of stillness, gratitude, clarity, and blessing (PDF + guided audio).",
+          "files": [
+            "static/pdfs/morning-blessing-intention-ritual.pdf",
+            "static/audio/morning-blessing-ritual.mp3"
+          ]
+        },
+        {
+          "id": "gift-4-lucky-numbers",
+          "title": "Gift 4: The Lucky Numbers Booklet",
+          "type": "pdf",
+          "personalized": true,
+          "source": "VSL Gift 4 (honest symbolic reflection framing — no gambling promises)",
+          "description": "Personalized PDF of your meaningful personal numbers computed from your first name and birth date, with reflection meanings for mindfulness and intention.",
+          "generatorFn": "generate_lucky_numbers(profile)"
+        },
+        {
+          "id": "app-starter",
+          "title": "Interactive Member App — Starter Access",
+          "type": "app_feature",
+          "personalized": true,
+          "source": "App Feature",
+          "description": "Personal Angel Profile, interactive Frequency Map viewer, daily 20-Word Script, personal Lucky Numbers dashboard, and download vault."
+        }
+      ]
+    },
+    {
+      "id": "plus",
+      "rank": 2,
+      "name": "Plus",
+      "displayName": "Guardian Angel Frequency Map — Plus",
+      "priceUsd": 47,
+      "anchorPriceUsd": 97,
+      "badge": null,
+      "guideEdition": "Extended Edition — Deeper Name & Birth-Date Synthesis + 2027 Quarterly & Monthly Overview",
+      "includesLowerTiers": [
+        "starter"
+      ],
+      "whop": {
+        "businessId": "biz_SJDYoxO5vbhris",
+        "productId": "prod_a6uO1c2DwafOP",
+        "planId": "plan_xbzsGCmZ3Kkq5",
+        "note": "Created as hidden product; set redirect_purchase_url after Member App is published"
+      },
+      "zipFilename": "guardian-angel-tier2-plus-47-extras.zip",
+      "items": [
+        {
+          "id": "guide-upgrade-plus",
+          "title": "Extended Vibrational Guide Upgrade (Deep Name × Birth-Date Synthesis & 2027 Overview)",
+          "type": "pdf_upgrade",
+          "personalized": true,
+          "source": "Tier Upgrade",
+          "description": "Expands the core Frequency Map PDF with a deep Soul Urge × Expression × Life Path interplay reading and a 12-month 2027 thematic overview.",
+          "generatorFn": "generate_frequency_map(profile, tier='plus')"
+        },
+        {
+          "id": "bonus-21-day-journey",
+          "title": "The 21-Day Angel Prayer & Alignment Journey",
+          "type": "pdf+audio",
+          "personalized": false,
+          "source": "Designed Bonus",
+          "description": "21 daily prayers, breath cues, and reflections across 3 weeks (Releasing Static, Listening & Guidance, Walking in Peace) plus spoken audio.",
+          "files": [
+            "static/pdfs/21-day-angel-prayer-journey.pdf",
+            "static/audio/21-day-angel-prayer-journey.mp3"
+          ]
+        },
+        {
+          "id": "bonus-angel-numbers-decoder",
+          "title": "The Angel Numbers & Repeating Signs Decoder (000–999)",
+          "type": "pdf",
+          "personalized": false,
+          "source": "Designed Bonus",
+          "description": "Complete grounded reference handbook for repeating numbers (000 through 999, 1010, 1111, 1212, etc.) with practical reflection prompts.",
+          "files": [
+            "static/pdfs/angel-numbers-signs-decoder.pdf"
+          ]
+        },
+        {
+          "id": "bonus-guided-meditation",
+          "title": "Guided Guardian Angel Meditation — Entering the Quiet Frequency",
+          "type": "pdf+audio",
+          "personalized": false,
+          "source": "Designed Bonus",
+          "description": "Calming spoken meditation audio with breathing pauses and companion printable script PDF.",
+          "files": [
+            "static/pdfs/guided-angel-meditation-script.pdf",
+            "static/audio/guided-angel-meditation.mp3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sanctuary",
+      "rank": 3,
+      "name": "Sanctuary",
+      "displayName": "Guardian Angel Frequency Map — Sanctuary",
+      "priceUsd": 77,
+      "anchorPriceUsd": 147,
+      "badge": "MOST CHOSEN",
+      "guideEdition": "Full 2027 Month-by-Month Personal Edition — Complete 12-Month Calendar & Sanctuary Pack",
+      "includesLowerTiers": [
+        "starter",
+        "plus"
+      ],
+      "whop": {
+        "businessId": "biz_SJDYoxO5vbhris",
+        "productId": "prod_uBJqpqs7yReGr",
+        "planId": "plan_qV05sVwUBFlmM",
+        "note": "Created as hidden product; set redirect_purchase_url after Member App is published"
+      },
+      "zipFilename": "guardian-angel-tier3-sanctuary-77-extras.zip",
+      "items": [
+        {
+          "id": "calendar-2027-personal",
+          "title": "Your Personalized 2027 Month-by-Month Angel Calendar",
+          "type": "pdf",
+          "personalized": true,
+          "source": "Tier Upgrade & Personalized Bonus",
+          "description": "12 monthly spreads for 2027 customized with your Personal Year & Personal Month numerology, your Guardian Angel's regency dates, your 3 Synchrony Dates highlighted, monthly reflection themes, and prayers.",
+          "generatorFn": "generate_2027_calendar(profile)"
+        },
+        {
+          "id": "bonus-protection-prayers",
+          "title": "The Sacred Protection Prayers Collection",
+          "type": "pdf+audio",
+          "personalized": false,
+          "source": "Designed Bonus",
+          "description": "7 heartfelt prayers for peace of mind, home blessing, family shelter, safe travel, anxious nights, and spiritual clarity, with full spoken audio.",
+          "files": [
+            "static/pdfs/sacred-protection-prayers.pdf",
+            "static/audio/sacred-protection-prayers.mp3"
+          ]
+        },
+        {
+          "id": "bonus-40-day-journal",
+          "title": "The 40-Day Angel Synchronicity & Gratitude Journal",
+          "type": "pdf",
+          "personalized": false,
+          "source": "Designed Bonus",
+          "description": "Printable 40-day structured journaling workbook (morning intention, signs noticed, evening gratitude, weekly reflection checkpoints).",
+          "files": [
+            "static/pdfs/40-day-angel-synchronicity-journal.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "rank": 4,
+      "name": "Complete",
+      "displayName": "Guardian Angel Frequency Map — Complete",
+      "priceUsd": 100,
+      "anchorPriceUsd": 197,
+      "badge": "COMPLETE EDITION",
+      "guideEdition": "Complete Premium Keepsake Edition — Personal Angel Letter + Sleep Series + Lifetime Monthly Readings",
+      "includesLowerTiers": [
+        "starter",
+        "plus",
+        "sanctuary"
+      ],
+      "whop": {
+        "businessId": "biz_SJDYoxO5vbhris",
+        "productId": "prod_51f0Os4yeX1ru",
+        "planId": "plan_HG0ulPrGJZezC",
+        "note": "Created as hidden product; set redirect_purchase_url after Member App is published"
+      },
+      "zipFilename": "guardian-angel-tier4-complete-100-extras.zip",
+      "items": [
+        {
+          "id": "personal-angel-letter",
+          "title": "A Personal Letter from Your Guardian Angel",
+          "type": "pdf",
+          "personalized": true,
+          "source": "Tier Upgrade & Keepsake Bonus",
+          "description": "Ceremonial keepsake letter PDF addressed directly to you by first name, signed by your Shem HaMephorash Guardian Angel, weaving in your zodiac sign, life focus, and 2027 theme—ready to print or frame.",
+          "generatorFn": "generate_angel_letter(profile)"
+        },
+        {
+          "id": "bonus-night-watch-series",
+          "title": "The Night Watch & Deep Sleep Prayer Audio Series (3 Tracks + Booklet)",
+          "type": "pdf+audio",
+          "personalized": false,
+          "source": "Designed Bonus",
+          "description": "Three calming spoken bedtime prayer tracks (Evening Unwind, Under Angelic Wings, Stillness at 3 AM) plus printable companion booklet PDF.",
+          "files": [
+            "static/pdfs/night-watch-sleep-prayers-booklet.pdf",
+            "static/audio/night-watch-01-evening-unwind.mp3",
+            "static/audio/night-watch-02-under-angelic-wings.mp3",
+            "static/audio/night-watch-03-stillness-at-3am.mp3"
+          ]
+        },
+        {
+          "id": "app-lifetime-monthly",
+          "title": "Lifetime Access to Personalized Monthly Angel Readings",
+          "type": "app_feature",
+          "personalized": true,
+          "source": "App Feature",
+          "description": "Every month, the interactive Member App computes and unlocks a fresh personalized Monthly Resonance Reading based on your Personal Month, Guardian Angel, and current regency—forever at no extra cost."
+        }
+      ]
+    }
+  ]
+}

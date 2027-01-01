@@ -1,0 +1,238 @@
+{
+  "signs": [
+    {
+      "index": 0,
+      "name": "Aries",
+      "glyph": "♈",
+      "dates": "March 21 – April 19",
+      "element": "Fire",
+      "fallbackAngelId": 1,
+      "spiritualGift": "Courageous faith and the spark that initiates renewal",
+      "traits": [
+        "Bold-hearted",
+        "Direct",
+        "Protective",
+        "Energetic"
+      ],
+      "shadowBlock": "Impatience and trying to force timing instead of trusting quiet guidance",
+      "tuningTip": "Pause for three slow breaths before major decisions; let peace confirm your pace."
+    },
+    {
+      "index": 1,
+      "name": "Taurus",
+      "glyph": "♉",
+      "dates": "April 20 – May 20",
+      "element": "Earth",
+      "fallbackAngelId": 8,
+      "spiritualGift": "Steadfast devotion, gratitude, and grounded peace",
+      "traits": [
+        "Loyal",
+        "Patient",
+        "Warm",
+        "Steadfast"
+      ],
+      "shadowBlock": "Holding tightly to old worries or fearing disruption to comfort",
+      "tuningTip": "Practice open-handed gratitude each morning—trusting that provision flows best through peace."
+    },
+    {
+      "index": 2,
+      "name": "Gemini",
+      "glyph": "♊",
+      "dates": "May 21 – June 20",
+      "element": "Air",
+      "fallbackAngelId": 13,
+      "spiritualGift": "Curiosity, encouraging words, and swift discernment",
+      "traits": [
+        "Perceptive",
+        "Expressive",
+        "Adaptable",
+        "Warm"
+      ],
+      "shadowBlock": "Mental static—too many thoughts competing at once, drowning out intuition",
+      "tuningTip": "Write down one sentence of prayer each morning to quiet the mind's chatter."
+    },
+    {
+      "index": 3,
+      "name": "Cancer",
+      "glyph": "♋",
+      "dates": "June 21 – July 22",
+      "element": "Water",
+      "fallbackAngelId": 19,
+      "spiritualGift": "Deep compassion, protective love, and heartfelt intuition",
+      "traits": [
+        "Nurturing",
+        "Intuitive",
+        "Devoted",
+        "Sensitive"
+      ],
+      "shadowBlock": "Carrying family worries into sleepless nights and guarding old hurts",
+      "tuningTip": "Place loved ones into angelic shelter each evening so your heart can rest."
+    },
+    {
+      "index": 4,
+      "name": "Leo",
+      "glyph": "♌",
+      "dates": "July 23 – August 22",
+      "element": "Fire",
+      "fallbackAngelId": 25,
+      "spiritualGift": "Generous warmth, noble courage, and radiant encouragement",
+      "traits": [
+        "Generous",
+        "Warm-hearted",
+        "Courageous",
+        "Loyal"
+      ],
+      "shadowBlock": "Feeling you must appear strong for everyone while hiding quiet exhaustion",
+      "tuningTip": "Allow yourself to receive comfort in stillness—strength is renewed in quiet trust."
+    },
+    {
+      "index": 5,
+      "name": "Virgo",
+      "glyph": "♍",
+      "dates": "August 23 – September 22",
+      "element": "Earth",
+      "fallbackAngelId": 31,
+      "spiritualGift": "Thoughtful care, discernment, and faithful stewardship",
+      "traits": [
+        "Discerning",
+        "Helpful",
+        "Reliable",
+        "Observant"
+      ],
+      "shadowBlock": "Self-criticism and replaying small imperfections in your mind",
+      "tuningTip": "Replace one self-critical thought each day with a quiet statement of gratitude."
+    },
+    {
+      "index": 6,
+      "name": "Libra",
+      "glyph": "♎",
+      "dates": "September 23 – October 22",
+      "element": "Air",
+      "fallbackAngelId": 37,
+      "spiritualGift": "Peacemaking, fairness, and graceful harmony",
+      "traits": [
+        "Gracious",
+        "Fair-minded",
+        "Diplomatic",
+        "Kind"
+      ],
+      "shadowBlock": "Indecision and neglecting your own peace to avoid disappointing others",
+      "tuningTip": "Ask which choice brings quiet inner steadiness, then step forward without second-guessing."
+    },
+    {
+      "index": 7,
+      "name": "Scorpio",
+      "glyph": "♏",
+      "dates": "October 23 – November 21",
+      "element": "Water",
+      "fallbackAngelId": 43,
+      "spiritualGift": "Deep resilience, spiritual perception, and loyal transformation",
+      "traits": [
+        "Resilient",
+        "Perceptive",
+        "Devoted",
+        "Deep"
+      ],
+      "shadowBlock": "Holding onto guardedness or carrying silent intensity alone",
+      "tuningTip": "Breathe out hidden tension in evening prayer; trust that you are safely guarded."
+    },
+    {
+      "index": 8,
+      "name": "Sagittarius",
+      "glyph": "♐",
+      "dates": "November 22 – December 21",
+      "element": "Fire",
+      "fallbackAngelId": 49,
+      "spiritualGift": "Hopeful vision, honesty, and joyful faith in wider horizons",
+      "traits": [
+        "Hopeful",
+        "Honest",
+        "Generous",
+        "Visionary"
+      ],
+      "shadowBlock": "Restlessness and looking so far ahead that you miss today's quiet blessing",
+      "tuningTip": "Anchor your optimism with two minutes of present-moment gratitude each morning."
+    },
+    {
+      "index": 9,
+      "name": "Capricorn",
+      "glyph": "♑",
+      "dates": "December 22 – January 19",
+      "element": "Earth",
+      "fallbackAngelId": 55,
+      "spiritualGift": "Quiet endurance, wisdom, and honorable stewardship",
+      "traits": [
+        "Steadfast",
+        "Wise",
+        "Dependable",
+        "Dignified"
+      ],
+      "shadowBlock": "Carrying heavy responsibility silently and forgetting to rest",
+      "tuningTip": "Treat rest and quiet prayer as sacred stewardship, not wasted time."
+    },
+    {
+      "index": 10,
+      "name": "Aquarius",
+      "glyph": "♒",
+      "dates": "January 20 – February 18",
+      "element": "Air",
+      "fallbackAngelId": 61,
+      "spiritualGift": "Original insight, compassionate vision, and calm clarity",
+      "traits": [
+        "Insightful",
+        "Independent",
+        "Kind",
+        "Forward-looking"
+      ],
+      "shadowBlock": "Detaching emotionally when life feels overwhelming instead of asking for support",
+      "tuningTip": "Bring your thoughts from head to heart through slow breathing and spoken gratitude."
+    },
+    {
+      "index": 11,
+      "name": "Pisces",
+      "glyph": "♓",
+      "dates": "February 19 – March 20",
+      "element": "Water",
+      "fallbackAngelId": 67,
+      "spiritualGift": "Tender empathy, spiritual sensitivity, and peaceful imagination",
+      "traits": [
+        "Empathetic",
+        "Gentle",
+        "Intuitive",
+        "Devoted"
+      ],
+      "shadowBlock": "Absorbing the heaviness of others and feeling emotionally drained",
+      "tuningTip": "Picture a warm golden shield of peace around your spirit each morning and night."
+    }
+  ],
+  "challenges": {
+    "Love life": {
+      "title": "Harmony, Trust & Heartfelt Connection",
+      "reflection": "When the heart longs for deeper peace or loving connection, static often shows up as guardedness, fear of disappointment, or carrying old emotional echoes. Your angel invites you to soften without losing your wisdom—welcoming sincere, peaceful bonds rooted in mutual respect.",
+      "affirmation": "My heart is guarded in peace, open to sincere love, and guided with quiet wisdom."
+    },
+    "Finances": {
+      "title": "Wise Stewardship, Provision & Peace of Mind",
+      "reflection": "Worry about provision creates some of the loudest mental static we carry. Rather than promising overnight windfalls, true spiritual alignment clears fear so you can think clearly, steward what you have with wisdom, recognize honest opportunities, and walk in grateful prosperity.",
+      "affirmation": "I release scarcity and fear. I walk in clarity, wise stewardship, and grateful abundance."
+    },
+    "Health": {
+      "title": "Inner Calm, Rest & Gentle Renewal",
+      "reflection": "When life feels heavy or exhausting, stress quietly drains our spirit. While spiritual practice never replaces medical care, daily stillness, slow breathing, and trusting prayer create a calm inner sanctuary where your mind and heart can genuinely rest and renew.",
+      "affirmation": "I breathe in quiet peace, release today's tension, and rest in gentle renewal."
+    },
+    "Happiness": {
+      "title": "Joy, Purpose & Everyday Light",
+      "reflection": "Sometimes nothing looks broken on the outside, yet a quiet weariness dims your joy. Your angel gently reminds you that lasting peace is not waiting at the end of a perfect checklist—it begins when you notice small blessings, speak gently to yourself, and walk at a calmer pace.",
+      "affirmation": "I welcome simple joy, clear purpose, and quiet light into this day."
+    }
+  },
+  "relationshipContext": {
+    "Married": "as you nurture peace, patience, and shared blessing within your marriage and home",
+    "Dating": "as you seek clarity, sincerity, and joyful harmony in your growing connection",
+    "Engaged": "as you prepare a peaceful, blessed foundation for your shared future",
+    "Single": "as you cultivate wholeness, quiet confidence, and openness to the right season ahead",
+    "Separated": "as you find gentle comfort, clarity, and steady renewal through a season of change",
+    "Widowed": "as you carry cherished memories with grace while feeling tenderly comforted and protected"
+  }
+}
