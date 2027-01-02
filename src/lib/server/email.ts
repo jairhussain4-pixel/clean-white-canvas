@@ -1,5 +1,6 @@
 import { angelesDeliverablesForAccess, angelesPrintPath } from "@/config/angeles-deliverables";
 import { ANGELES_DISCLAIMER, ANGELES_EMAIL_SENDER_NAME } from "@/config/angeles-offer";
+import { ANGELS_EN_DISCLAIMER, ANGELS_EN_EMAIL_SENDER_NAME } from "@/config/angels-en-offer";
 import { deliverablesForTier, printPath } from "@/config/deliverables";
 import {
   DISCLAIMER,
@@ -114,7 +115,7 @@ export async function sendDeliveryEmail(
   buyer: BuyerRecord,
   origin: string,
   paymentId: string,
-  funnel: "guardian-angel" | "angeles" = "guardian-angel",
+  funnel: "guardian-angel" | "angeles" | "angels" = "guardian-angel",
 ): Promise<boolean> {
   const apiKey = process.env["BREVO_API_KEY"]?.trim();
   const lovableKey = process.env["LOVABLE_API_KEY"]?.trim();
@@ -132,18 +133,20 @@ export async function sendDeliveryEmail(
       },
       body: JSON.stringify({
         sender: {
-          name: funnel === "angeles" ? ANGELES_EMAIL_SENDER_NAME : EMAIL_SENDER_NAME,
+          name: funnel === "angeles" ? ANGELES_EMAIL_SENDER_NAME : funnel === "angels" ? ANGELS_EN_EMAIL_SENDER_NAME : EMAIL_SENDER_NAME,
           email: EMAIL_SENDER_ADDRESS,
         },
         to: [{ email: buyer.email, name: buyer.firstName || buyer.email }],
         subject:
           funnel === "angeles"
             ? "Tu Mapa del Ángel de la Guarda: descargas y acceso"
-            : `Your ${TIER_NAME[buyer.tier]} purchase: downloads and access`,
+            : funnel === "angels"
+              ? "Your Guardian Angel Map: Downloads & Member Access"
+              : `Your ${TIER_NAME[buyer.tier]} purchase: downloads and access`,
         htmlContent:
-          funnel === "angeles" ? buildAngelesDeliveryHtml(buyer, origin) : buildDeliveryHtml(buyer, origin),
+          funnel === "angeles" ? buildAngelesDeliveryHtml(buyer, origin) : funnel === "angels" ? buildDeliveryHtml(buyer, origin).replace(/\/app\/enter/g, "/angels/app/enter") : buildDeliveryHtml(buyer, origin),
         textContent:
-          funnel === "angeles" ? buildAngelesDeliveryText(buyer, origin) : buildDeliveryText(buyer, origin),
+          funnel === "angeles" ? buildAngelesDeliveryText(buyer, origin) : funnel === "angels" ? buildDeliveryText(buyer, origin).replace(/\/app\/enter/g, "/angels/app/enter") : buildDeliveryText(buyer, origin),
         replyTo: {
           name: funnel === "angeles" ? ANGELES_EMAIL_SENDER_NAME : EMAIL_SENDER_NAME,
           email: SUPPORT_EMAIL,

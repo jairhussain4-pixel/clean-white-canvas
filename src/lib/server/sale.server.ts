@@ -98,7 +98,7 @@ export async function processPaidSale(payment: ParsedPayment, raw: unknown, orig
   let metaOk = Boolean(previous?.meta_sent_at);
   if (!metaOk) {
     const fbp = text("fbp"), fbc = text("fbc");
-    const angeles = payment.funnel === "angeles";
+    const angeles = payment.funnel === "angeles" || payment.funnel === "angels";
     const ip = session?.ip ?? (angeles ? text("client_ip_address") : undefined);
     const userAgent = session?.user_agent ?? (angeles ? text("client_user_agent") : undefined);
     metaOk = await sendPurchaseCapi({

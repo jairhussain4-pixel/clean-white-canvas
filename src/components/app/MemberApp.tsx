@@ -74,7 +74,9 @@ export function MemberApp() {
   useEffect(() => {
     void loadSession().then((record) => {
       if (!record) {
-        window.location.href = "/app/enter";
+        window.location.href = window.location.pathname.startsWith("/angels")
+          ? "/angels/app/enter"
+          : "/app/enter";
         return;
       }
       setBuyer({
