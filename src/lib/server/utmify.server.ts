@@ -1,3 +1,4 @@
+import { ANGELS_EN_PRODUCT_IDS } from "@/config/angels-en-offer";
 import { ANGELES_PLAN_IDS, ANGELES_PRODUCT_IDS, PRODUCT_IDS, TIER_NAME, TIER_PLAN_KEY } from "@/config/offer";
 import type { ParsedPayment } from "@/lib/server/payment";
 
@@ -6,19 +7,26 @@ export function buildUtmifyOrder(payment: ParsedPayment, metadata: Record<string
   if (!payment.tier || payment.amountCents === null) throw new Error("Missing payment money or plan");
   const net = payment.netCents ?? payment.amountCents;
   const trackingParameters: Record<string, string | null> = {};
-  const trackingKeys = payment.funnel === "angeles"
+  const angelsEn = payment.funnel === "angels";
+  const angeles = payment.funnel === "angeles";
+  const trackingKeys = angeles || angelsEn
     ? ["src", "sck", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"]
     : ["src", "sck", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   for (const key of trackingKeys) {
     trackingParameters[key] = typeof metadata[key] === "string" ? String(metadata[key]) : null;
   }
-  const angeles = payment.funnel === "angeles";
   const angelesBack = payment.planId === ANGELES_PLAN_IDS.back_redirect;
-  const productId = angeles
-    ? (angelesBack ? ANGELES_PRODUCT_IDS.back_redirect : ANGELES_PRODUCT_IDS.front)
-    : PRODUCT_IDS[TIER_PLAN_KEY[payment.tier]];
-  const productName = angeles ? "Mapa del Ángel de la Guarda" : `Guardian Angel ${TIER_NAME[payment.tier]}`;
-  const planName = angeles ? "Mapa del Ángel de la Guarda" : TIER_NAME[payment.tier];
+  const productId = angelsEn
+    ? ANGELS_EN_PRODUCT_IDS.front
+    : angeles
+      ? (angelesBack ? ANGELES_PRODUCT_IDS.back_redirect : ANGELES_PRODUCT_IDS.front)
+      : PRODUCT_IDS[TIER_PLAN_KEY[payment.tier]];
+  const productName = angelsEn
+    ? "Guardian Angel Map"
+    : angeles
+      ? "Mapa del Ángel de la Guarda"
+      : `Guardian Angel ${TIER_NAME[payment.tier]}`;
+  const planName = angelsEn ? "Guardian Angel Map" : angeles ? "Mapa del Ángel de la Guarda" : TIER_NAME[payment.tier];
   return {
     orderId: payment.paymentId, platform: "Whop", status: "paid",
     paymentMethod: ["pix", "boleto", "paypal", "free_price"].includes(payment.paymentMethod) ? payment.paymentMethod : "credit_card",

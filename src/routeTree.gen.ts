@@ -11,13 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AngelesRouteImport } from './routes/angeles'
+import { Route as AngelsRouteImport } from './routes/angels'
 import { Route as AngelesSplatRouteImport } from './routes/angeles.$'
+import { Route as AngelsSplatRouteImport } from './routes/angels.$'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppEnterRouteImport } from './routes/app/enter'
 import { Route as AngelesAppIndexRouteImport } from './routes/angeles/app/index'
 import { Route as AngelesAppEnterRouteImport } from './routes/angeles/app/enter'
+import { Route as AngelsAppIndexRouteImport } from './routes/angels/app/index'
+import { Route as AngelsAppEnterRouteImport } from './routes/angels/app/enter'
 import { Route as ApiAngelesCheckoutRouteImport } from './routes/api/angeles/checkout'
 import { Route as ApiAngelesEventRouteImport } from './routes/api/angeles/event'
+import { Route as ApiAngelsCheckoutRouteImport } from './routes/api/angels/checkout'
+import { Route as ApiAngelsEventRouteImport } from './routes/api/angels/event'
 import { Route as ApiAppEnterRouteImport } from './routes/api/app/enter'
 import { Route as ApiAppJourneyRouteImport } from './routes/api/app/journey'
 import { Route as ApiAppPrintRouteImport } from './routes/api/app/print'
@@ -41,10 +47,20 @@ const AngelesRoute = AngelesRouteImport.update({
   path: '/angeles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AngelsRoute = AngelsRouteImport.update({
+  id: '/angels',
+  path: '/angels',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AngelesSplatRoute = AngelesSplatRouteImport.update({
   id: '/$',
   path: '/$',
   getParentRoute: () => AngelesRoute,
+} as any)
+const AngelsSplatRoute = AngelsSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => AngelsRoute,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/app/',
@@ -66,6 +82,16 @@ const AngelesAppEnterRoute = AngelesAppEnterRouteImport.update({
   path: '/app/enter',
   getParentRoute: () => AngelesRoute,
 } as any)
+const AngelsAppIndexRoute = AngelsAppIndexRouteImport.update({
+  id: '/app/',
+  path: '/app/',
+  getParentRoute: () => AngelsRoute,
+} as any)
+const AngelsAppEnterRoute = AngelsAppEnterRouteImport.update({
+  id: '/app/enter',
+  path: '/app/enter',
+  getParentRoute: () => AngelsRoute,
+} as any)
 const ApiAngelesCheckoutRoute = ApiAngelesCheckoutRouteImport.update({
   id: '/api/angeles/checkout',
   path: '/api/angeles/checkout',
@@ -74,6 +100,16 @@ const ApiAngelesCheckoutRoute = ApiAngelesCheckoutRouteImport.update({
 const ApiAngelesEventRoute = ApiAngelesEventRouteImport.update({
   id: '/api/angeles/event',
   path: '/api/angeles/event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAngelsCheckoutRoute = ApiAngelsCheckoutRouteImport.update({
+  id: '/api/angels/checkout',
+  path: '/api/angels/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAngelsEventRoute = ApiAngelsEventRouteImport.update({
+  id: '/api/angels/event',
+  path: '/api/angels/event',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAppEnterRoute = ApiAppEnterRouteImport.update({
@@ -140,12 +176,17 @@ const AngelesAppPrintTokenRoute = AngelesAppPrintTokenRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/angeles': typeof AngelesRouteWithChildren
+  '/angels': typeof AngelsRouteWithChildren
   '/angeles/$': typeof AngelesSplatRoute
+  '/angels/$': typeof AngelsSplatRoute
   '/app/enter': typeof AppEnterRoute
   '/app/': typeof AppIndexRoute
   '/angeles/app/enter': typeof AngelesAppEnterRoute
+  '/angels/app/enter': typeof AngelsAppEnterRoute
   '/api/angeles/checkout': typeof ApiAngelesCheckoutRoute
   '/api/angeles/event': typeof ApiAngelesEventRoute
+  '/api/angels/checkout': typeof ApiAngelsCheckoutRoute
+  '/api/angels/event': typeof ApiAngelsEventRoute
   '/api/app/enter': typeof ApiAppEnterRoute
   '/api/app/journey': typeof ApiAppJourneyRoute
   '/api/app/print': typeof ApiAppPrintRoute
@@ -158,17 +199,23 @@ export interface FileRoutesByFullPath {
   '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
   '/angeles/app/': typeof AngelesAppIndexRoute
+  '/angels/app/': typeof AngelsAppIndexRoute
   '/angeles/app/print/$token': typeof AngelesAppPrintTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/angeles': typeof AngelesRouteWithChildren
+  '/angels': typeof AngelsRouteWithChildren
   '/angeles/$': typeof AngelesSplatRoute
+  '/angels/$': typeof AngelsSplatRoute
   '/app/enter': typeof AppEnterRoute
   '/app': typeof AppIndexRoute
   '/angeles/app/enter': typeof AngelesAppEnterRoute
+  '/angels/app/enter': typeof AngelsAppEnterRoute
   '/api/angeles/checkout': typeof ApiAngelesCheckoutRoute
   '/api/angeles/event': typeof ApiAngelesEventRoute
+  '/api/angels/checkout': typeof ApiAngelsCheckoutRoute
+  '/api/angels/event': typeof ApiAngelsEventRoute
   '/api/app/enter': typeof ApiAppEnterRoute
   '/api/app/journey': typeof ApiAppJourneyRoute
   '/api/app/print': typeof ApiAppPrintRoute
@@ -181,18 +228,24 @@ export interface FileRoutesByTo {
   '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
   '/angeles/app': typeof AngelesAppIndexRoute
+  '/angels/app': typeof AngelsAppIndexRoute
   '/angeles/app/print/$token': typeof AngelesAppPrintTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/angeles': typeof AngelesRouteWithChildren
+  '/angels': typeof AngelsRouteWithChildren
   '/angeles/$': typeof AngelesSplatRoute
+  '/angels/$': typeof AngelsSplatRoute
   '/app/enter': typeof AppEnterRoute
   '/app/': typeof AppIndexRoute
   '/angeles/app/enter': typeof AngelesAppEnterRoute
+  '/angels/app/enter': typeof AngelsAppEnterRoute
   '/api/angeles/checkout': typeof ApiAngelesCheckoutRoute
   '/api/angeles/event': typeof ApiAngelesEventRoute
+  '/api/angels/checkout': typeof ApiAngelsCheckoutRoute
+  '/api/angels/event': typeof ApiAngelsEventRoute
   '/api/app/enter': typeof ApiAppEnterRoute
   '/api/app/journey': typeof ApiAppJourneyRoute
   '/api/app/print': typeof ApiAppPrintRoute
@@ -205,6 +258,7 @@ export interface FileRoutesById {
   '/api/tracking/event': typeof ApiTrackingEventRoute
   '/app/print/$token': typeof AppPrintTokenRoute
   '/angeles/app/': typeof AngelesAppIndexRoute
+  '/angels/app/': typeof AngelsAppIndexRoute
   '/angeles/app/print/$token': typeof AngelesAppPrintTokenRoute
 }
 export interface FileRouteTypes {
@@ -212,12 +266,17 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/angeles'
+    | '/angels'
     | '/angeles/$'
+    | '/angels/$'
     | '/app/enter'
     | '/app/'
     | '/angeles/app/enter'
+    | '/angels/app/enter'
     | '/api/angeles/checkout'
     | '/api/angeles/event'
+    | '/api/angels/checkout'
+    | '/api/angels/event'
     | '/api/app/enter'
     | '/api/app/journey'
     | '/api/app/print'
@@ -230,17 +289,23 @@ export interface FileRouteTypes {
     | '/api/tracking/event'
     | '/app/print/$token'
     | '/angeles/app/'
+    | '/angels/app/'
     | '/angeles/app/print/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/angeles'
+    | '/angels'
     | '/angeles/$'
+    | '/angels/$'
     | '/app/enter'
     | '/app'
     | '/angeles/app/enter'
+    | '/angels/app/enter'
     | '/api/angeles/checkout'
     | '/api/angeles/event'
+    | '/api/angels/checkout'
+    | '/api/angels/event'
     | '/api/app/enter'
     | '/api/app/journey'
     | '/api/app/print'
@@ -253,17 +318,23 @@ export interface FileRouteTypes {
     | '/api/tracking/event'
     | '/app/print/$token'
     | '/angeles/app'
+    | '/angels/app'
     | '/angeles/app/print/$token'
   id:
     | '__root__'
     | '/'
     | '/angeles'
+    | '/angels'
     | '/angeles/$'
+    | '/angels/$'
     | '/app/enter'
     | '/app/'
     | '/angeles/app/enter'
+    | '/angels/app/enter'
     | '/api/angeles/checkout'
     | '/api/angeles/event'
+    | '/api/angels/checkout'
+    | '/api/angels/event'
     | '/api/app/enter'
     | '/api/app/journey'
     | '/api/app/print'
@@ -276,16 +347,20 @@ export interface FileRouteTypes {
     | '/api/tracking/event'
     | '/app/print/$token'
     | '/angeles/app/'
+    | '/angels/app/'
     | '/angeles/app/print/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AngelesRoute: typeof AngelesRouteWithChildren
+  AngelsRoute: typeof AngelsRouteWithChildren
   AppEnterRoute: typeof AppEnterRoute
   AppIndexRoute: typeof AppIndexRoute
   ApiAngelesCheckoutRoute: typeof ApiAngelesCheckoutRoute
   ApiAngelesEventRoute: typeof ApiAngelesEventRoute
+  ApiAngelsCheckoutRoute: typeof ApiAngelsCheckoutRoute
+  ApiAngelsEventRoute: typeof ApiAngelsEventRoute
   ApiAppEnterRoute: typeof ApiAppEnterRoute
   ApiAppJourneyRoute: typeof ApiAppJourneyRoute
   ApiAppPrintRoute: typeof ApiAppPrintRoute
@@ -315,12 +390,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AngelesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/angels': {
+      id: '/angels'
+      path: '/angels'
+      fullPath: '/angels'
+      preLoaderRoute: typeof AngelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/angeles/$': {
       id: '/angeles/$'
       path: '/$'
       fullPath: '/angeles/$'
       preLoaderRoute: typeof AngelesSplatRouteImport
       parentRoute: typeof AngelesRoute
+    }
+    '/angels/$': {
+      id: '/angels/$'
+      path: '/$'
+      fullPath: '/angels/$'
+      preLoaderRoute: typeof AngelsSplatRouteImport
+      parentRoute: typeof AngelsRoute
     }
     '/app/': {
       id: '/app/'
@@ -350,6 +439,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AngelesAppEnterRouteImport
       parentRoute: typeof AngelesRoute
     }
+    '/angels/app/': {
+      id: '/angels/app/'
+      path: '/app'
+      fullPath: '/angels/app/'
+      preLoaderRoute: typeof AngelsAppIndexRouteImport
+      parentRoute: typeof AngelsRoute
+    }
+    '/angels/app/enter': {
+      id: '/angels/app/enter'
+      path: '/app/enter'
+      fullPath: '/angels/app/enter'
+      preLoaderRoute: typeof AngelsAppEnterRouteImport
+      parentRoute: typeof AngelsRoute
+    }
     '/api/angeles/checkout': {
       id: '/api/angeles/checkout'
       path: '/api/angeles/checkout'
@@ -362,6 +465,20 @@ declare module '@tanstack/react-router' {
       path: '/api/angeles/event'
       fullPath: '/api/angeles/event'
       preLoaderRoute: typeof ApiAngelesEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/angels/checkout': {
+      id: '/api/angels/checkout'
+      path: '/api/angels/checkout'
+      fullPath: '/api/angels/checkout'
+      preLoaderRoute: typeof ApiAngelsCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/angels/event': {
+      id: '/api/angels/event'
+      path: '/api/angels/event'
+      fullPath: '/api/angels/event'
+      preLoaderRoute: typeof ApiAngelsEventRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/app/enter': {
@@ -468,13 +585,31 @@ const AngelesRouteChildren: AngelesRouteChildren = {
 const AngelesRouteWithChildren =
   AngelesRoute._addFileChildren(AngelesRouteChildren)
 
+interface AngelsRouteChildren {
+  AngelsSplatRoute: typeof AngelsSplatRoute
+  AngelsAppEnterRoute: typeof AngelsAppEnterRoute
+  AngelsAppIndexRoute: typeof AngelsAppIndexRoute
+}
+
+const AngelsRouteChildren: AngelsRouteChildren = {
+  AngelsSplatRoute: AngelsSplatRoute,
+  AngelsAppEnterRoute: AngelsAppEnterRoute,
+  AngelsAppIndexRoute: AngelsAppIndexRoute,
+}
+
+const AngelsRouteWithChildren =
+  AngelsRoute._addFileChildren(AngelsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AngelesRoute: AngelesRouteWithChildren,
+  AngelsRoute: AngelsRouteWithChildren,
   AppEnterRoute: AppEnterRoute,
   AppIndexRoute: AppIndexRoute,
   ApiAngelesCheckoutRoute: ApiAngelesCheckoutRoute,
   ApiAngelesEventRoute: ApiAngelesEventRoute,
+  ApiAngelsCheckoutRoute: ApiAngelsCheckoutRoute,
+  ApiAngelsEventRoute: ApiAngelsEventRoute,
   ApiAppEnterRoute: ApiAppEnterRoute,
   ApiAppJourneyRoute: ApiAppJourneyRoute,
   ApiAppPrintRoute: ApiAppPrintRoute,
